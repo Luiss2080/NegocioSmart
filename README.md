@@ -12,9 +12,10 @@
   <p>
     <a href="#-inicio-rápido">Inicio rápido</a> ·
     <a href="#-características">Características</a> ·
-    <a href="#-arquitectura">Arquitectura</a> ·
+    <a href="#️-arquitectura">Arquitectura</a> ·
     <a href="#-pruebas">Pruebas</a> ·
-    <a href="#-lo-que-todavía-no-existe">Limitaciones</a>
+    <a href="#-lo-que-todavía-no-existe">Limitaciones</a> ·
+    <a href="#-contribuir">Contribuir</a>
   </p>
 </div>
 
@@ -25,7 +26,26 @@ facturación real ni exportación a PDF/Excel.
 
 ## 🎬 Vista rápida
 
-Flujo principal, tal como lo implementa `main.py` (imágenes en [Capturas](#-capturas)):
+Capturas reales de la aplicación en ejecución, tomadas en una pantalla virtual de Linux (Xvfb). El marco de la ventana y las fuentes pueden variar en Windows o macOS. Los datos son los de ejemplo que trae la app.
+
+<table>
+  <tr>
+    <td align="center" valign="top" width="100%"><a href="docs/screenshots/dashboard.png"><img src="docs/screenshots/dashboard.png" width="100%" alt="Dashboard con ventas de hoy, productos, clientes e items vendidos, y el menú lateral" /></a><br /><sub>Dashboard con el resumen del día</sub></td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td align="center" valign="top" width="50%"><a href="docs/screenshots/catalogo.png"><img src="docs/screenshots/catalogo.png" width="100%" alt="Catálogo con cinco productos, precio, stock, estado y acciones" /></a><br /><sub>Catálogo: precio, stock y estado de cada producto</sub></td>
+    <td align="center" valign="top" width="50%"><a href="docs/screenshots/punto-de-venta.png"><img src="docs/screenshots/punto-de-venta.png" width="100%" alt="Punto de venta con tres productos en el carrito y un total de 186.97" /></a><br /><sub>Caja/POS: carrito con el total calculado</sub></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="50%"><a href="docs/screenshots/reportes.png"><img src="docs/screenshots/reportes.png" width="100%" alt="Centro de reportes con seis informes y botones Generar" /></a><br /><sub>Estadísticas: los seis reportes disponibles</sub></td>
+    <td align="center" valign="top" width="50%"><a href="docs/screenshots/configuracion.png"><img src="docs/screenshots/configuracion.png" width="100%" alt="Configuración con nombre, tipo de negocio, moneda e interruptores" /></a><br /><sub>Configuración del negocio y del sistema</sub></td>
+  </tr>
+</table>
+
+Flujo principal, tal como lo implementa `main.py` (imágenes en [Capturas](#-vista-rápida)):
 
 ```text
 python main.py
@@ -36,24 +56,6 @@ python main.py
       -> una transacción SQLite descuenta stock y registra ventas + detalle_ventas
          (si una línea no tiene stock, no se aplica nada)
 ```
-
-## 📱 Capturas
-
-Capturas reales de la aplicación en ejecución, tomadas en una pantalla virtual de Linux (Xvfb). El marco de la ventana y las fuentes pueden variar en Windows o macOS. Los datos son los de ejemplo que trae la app.
-
-<table>
-  <tr>
-    <td align="center" valign="top"><img src="docs/screenshots/dashboard.png" width="400" alt="Dashboard con ventas de hoy, productos, clientes e items vendidos, y el menú lateral" /><br /><sub>Dashboard con el resumen del día</sub></td>
-    <td align="center" valign="top"><img src="docs/screenshots/catalogo.png" width="400" alt="Catálogo con cinco productos, precio, stock, estado y acciones" /><br /><sub>Catálogo: precio, stock y estado de cada producto</sub></td>
-  </tr>
-  <tr>
-    <td align="center" valign="top"><img src="docs/screenshots/punto-de-venta.png" width="400" alt="Punto de venta con tres productos en el carrito y un total de 186.97" /><br /><sub>Caja/POS: carrito con el total calculado</sub></td>
-    <td align="center" valign="top"><img src="docs/screenshots/reportes.png" width="400" alt="Centro de reportes con seis informes y botones Generar" /><br /><sub>Estadísticas: los seis reportes disponibles</sub></td>
-  </tr>
-  <tr>
-    <td align="center" valign="top"><img src="docs/screenshots/configuracion.png" width="400" alt="Configuración con nombre, tipo de negocio, moneda e interruptores" /><br /><sub>Configuración del negocio y del sistema</sub></td>
-  </tr>
-</table>
 
 ## ✨ Características
 
@@ -174,6 +176,10 @@ desde safety 3.x, y bandit y la salida JSON de pip-audit no bloquean).
   `config.ini` (`INVOICE`, `POS`), sin funcionalidad completa que las respalde.
 - `main.py` es un archivo monolítico de casi 4000 líneas; la lógica separada en `services/`,
   `database/` y `utils/` es la parte con tests.
+
+## 🤝 Contribuir
+
+¡Las contribuciones son bienvenidas! Para errores o ideas, abre un [issue](../../issues/new). Para cambios de código, haz un fork, crea una rama y envía un pull request explicando qué cambia y cómo lo probaste.
 
 ## 📄 Licencia
 
