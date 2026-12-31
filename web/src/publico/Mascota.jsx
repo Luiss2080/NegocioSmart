@@ -56,7 +56,7 @@ export default function Mascota() {
           </div>
           <div className="flex-1 space-y-3 overflow-y-auto bg-papel px-4 py-4" aria-live="polite">
             {mensajes.map((m, i) => (
-              <p key={i} className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-sm ${m.de === 'yo' ? 'ml-auto bg-ticket text-white' : 'bg-white shadow ring-1 ring-tinta/10'}`}>{m.texto}</p>
+              <p key={i} className={`w-fit max-w-[85%] rounded-2xl px-4 py-2.5 text-sm ${m.de === 'yo' ? 'ml-auto bg-ticket text-white' : 'bg-white shadow ring-1 ring-tinta/10'}`}>{m.texto}</p>
             ))}
             <div ref={fin} />
           </div>
