@@ -15,10 +15,10 @@ export default function CierreDemo() {
       setD({ nombre: '', telefono: '', tienda: '' });
     } catch (err) { setEstado({ tipo: 'error', texto: err.message }); }
   };
-  const campo = 'w-full rounded-xl border-2 border-white/20 bg-white/10 px-4 py-3 text-center text-white placeholder:text-white/50 focus:border-etiqueta focus:outline-none';
+  const campo = 'w-full rounded-xl border-2 border-white/30 bg-tinta/35 px-4 py-3 text-center text-white placeholder:text-white/75 focus:border-etiqueta focus:outline-none';
   return (
     <section id="demo" className="relative isolate overflow-hidden bg-gradient-to-br from-menta-osc via-menta to-tinta-3 px-4 py-20 text-center text-white sm:px-6">
-      <TiendaBarrio className="absolute -bottom-10 left-1/2 -z-10 w-[56rem] max-w-none -translate-x-1/2 opacity-15" />
+      <TiendaBarrio className="absolute -bottom-10 left-1/2 -z-10 w-[56rem] max-w-none -translate-x-1/2 opacity-[0.07]" />
       <div className="mx-auto max-w-2xl">
         <h2 className="font-display text-3xl font-extrabold sm:text-5xl">Cuadra tu caja <span className="text-etiqueta">desde hoy</span></h2>
         <p className="mt-4 text-lg text-white/85">Déjanos tu número y te mostramos NegocioSmart con los productos de tu tienda.</p>
