@@ -66,7 +66,7 @@ export default function Caja({ onCambio }) {
         <section className="rounded-3xl bg-white p-4 shadow-md ring-1 ring-tinta/10">
           <div className="mb-4 grid gap-3 sm:grid-cols-[1fr_auto]">
             <label className="relative block"><span className="sr-only">Buscar o escanear</span><Icono nombre="Barcode" className="absolute left-3 top-1/2 size-5 -translate-y-1/2 text-ticket" />
-              <input value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={escanear} placeholder="Buscar producto o escanear código" className="w-full rounded-xl border-2 border-tinta/10 py-2.5 pl-11 pr-3 text-center font-semibold focus:border-ticket focus:outline-none" /></label>
+              <input value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={escanear} placeholder="Buscar o escanear código" className="w-full rounded-xl border-2 border-tinta/10 py-2.5 pl-11 pr-3 text-center font-semibold focus:border-ticket focus:outline-none" /></label>
             <select value={cat} onChange={(e) => setCat(e.target.value)} aria-label="Categoría" className="rounded-xl border-2 border-tinta/10 bg-white px-3 py-2.5 font-semibold"><option value="">Todas las categorías</option>{cats.map((c) => <option key={c.id} value={c.id}>{c.nombre}</option>)}</select>
           </div>
           {lista.length === 0 ? <EstadoVacio icono="Package" titulo="Nada coincide" texto="Prueba con otra palabra o categoría." /> : (
