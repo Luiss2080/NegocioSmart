@@ -1,0 +1,57 @@
+@import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/manrope";
+@import "@fontsource-variable/jetbrains-mono";
+
+@theme {
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  --color-tinta: #14233a;
+  --color-tinta-2: #1e3556;
+  --color-tinta-3: #2c4a75;
+  --color-ticket: #ff6b35;
+  --color-ticket-osc: #e24f1a;
+  --color-ticket-claro: #ffe3d6;
+  --color-menta: #0fa37a;
+  --color-menta-osc: #0b7d5c;
+  --color-menta-claro: #d3f5e8;
+  --color-etiqueta: #ffc93c;
+  --color-etiqueta-claro: #fff1c4;
+  --color-papel: #fff7e8;
+  --color-papel-2: #fdebc8;
+  --animate-flotar: flotar 6s ease-in-out infinite;
+  --animate-cinta: cinta 38s linear infinite;
+  --animate-entrar: entrar 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-imprimir: imprimir 1.1s steps(14) both;
+  --animate-latido: latido 2.4s ease-in-out infinite;
+}
+
+@keyframes flotar { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes cinta { to { transform: translateX(-50%); } }
+@keyframes entrar { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes imprimir { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes latido { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-sans); color: var(--color-tinta); background: var(--color-papel); -webkit-font-smoothing: antialiased; }
+
+@utility borde-ticket {
+  --d: 10px;
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / var(--d) 100%;
+}
+@utility fondo-puntos {
+  background-image: radial-gradient(currentColor 1.2px, transparent 1.4px);
+  background-size: 18px 18px;
+}
+@utility fondo-rayas {
+  background-image: repeating-linear-gradient(135deg, currentColor 0 2px, transparent 2px 22px);
+}
+@utility fondo-cuadricula {
+  background-image: linear-gradient(currentColor 1px, transparent 1px), linear-gradient(90deg, currentColor 1px, transparent 1px);
+  background-size: 34px 34px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+}
