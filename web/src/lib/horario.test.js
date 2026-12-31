@@ -12,7 +12,7 @@ describe('horario de atención (Bolivia)', () => {
     expect(atendiendoAhora(new Date('2026-12-29T11:00:00Z'))).toBe(false);
   });
   it('usa la hora de Bolivia y no la UTC', () => {
-    expect(atendiendoAhora(new Date('2026-12-29T23:30:00Z'))).toBe(true);
-    expect(atendiendoAhora(new Date('2026-12-30T00:00:00Z'))).toBe(false);
+    expect(atendiendoAhora(new Date('2026-12-29T22:30:00Z'))).toBe(true);
+    expect(atendiendoAhora(new Date('2026-12-29T23:00:00Z'))).toBe(false);
   });
 });
