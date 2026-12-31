@@ -4,7 +4,7 @@ import { bs } from '../../lib/formato.js';
 export function Barras({ datos, etiquetaDe, valorDe, alto = 180 }) {
   const max = Math.max(...datos.map(valorDe), 1);
   return (
-    <div className="overflow-x-auto"><div className="flex items-end justify-between gap-1.5" style={{ height: alto, minWidth: datos.length * 24 }} role="img" aria-label="Gráfico de barras de ventas">
+    <div className="overflow-x-auto"><div className="flex items-end justify-between gap-1.5" style={{ height: alto, minWidth: datos.length * 20 }} role="img" aria-label="Gráfico de barras de ventas">
       {datos.map((d, i) => (
         <div key={i} className="group flex h-full flex-1 flex-col items-center justify-end gap-1" title={`${etiquetaDe(d)}: ${bs(valorDe(d))}`}>
           <span className="hidden text-[10px] font-bold group-hover:block">{bs(valorDe(d))}</span>

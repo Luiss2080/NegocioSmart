@@ -47,12 +47,12 @@ export default function Control({ titulo, texto, filtros = [], ordenes, params, 
             <Etq icono="CalendarDays" texto="Hasta"><input type="date" className={campo} value={params.hasta || ''} onChange={(e) => onCambiar({ hasta: e.target.value })} /></Etq>
           </>
         )}
-        <Etq icono="ArrowDownUp" texto="Ordenar por">
+        <div className="lg:col-span-2"><Etq icono="ArrowDownUp" texto="Ordenar por">
           <select className={campo} aria-label="Ordenar por" value={`${params.orden}|${params.dir}`} onChange={(e) => { const [orden, dir] = e.target.value.split('|'); onCambiar({ orden, dir }); }}>
             {ordenes.flatMap((o) => [[o, 'asc', o.asc || 'A → Z'], [o, 'desc', o.desc || 'Z → A']]).map(([o, d, t]) => <option key={`${o.id}|${d}`} value={`${o.id}|${d}`}>{o.etiqueta}: {t}</option>)}
           </select>
-        </Etq>
-        <button className="flex items-center justify-center gap-2 self-end rounded-xl bg-tinta px-5 py-2.5 font-bold text-white transition hover:bg-tinta-3"><Icono nombre="Search" className="size-4" />Buscar</button>
+        </Etq></div>
+        <button className="flex items-center justify-center gap-2 justify-self-center rounded-xl bg-tinta px-10 py-2.5 font-bold text-white transition hover:bg-tinta-3 sm:col-span-2 lg:col-span-full"><Icono nombre="Search" className="size-4" />Buscar</button>
       </form>
     </section>
   );
