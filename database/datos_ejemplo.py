@@ -121,7 +121,7 @@ def sembrar(db, cuentas_dev=None, semilla=2026, dias=60) -> dict:
         ids_prov.append(con.execute("SELECT last_insert_rowid()").fetchone()[0])
 
     cuentas = cuentas_dev or {}
-    nombres_rol = {"admin": ("Doña Rosa Mendoza", "admin"), "vendedor": ("Daniel Cuéllar", "vendedor"),
+    nombres_rol = {"admin": ("Rosa Mendoza", "admin"), "vendedor": ("Daniel Cuéllar", "vendedor"),
                    "almacen": ("Mario Antelo", "almacen")}
     for rol, (usuario, clave) in cuentas.items():
         con.execute(
