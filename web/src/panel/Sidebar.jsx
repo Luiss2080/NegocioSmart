@@ -18,7 +18,7 @@ export default function Sidebar({ contadores, abierto, onCerrar }) {
   return (
     <>
       {abierto && <button type="button" aria-label="Cerrar menú" onClick={onCerrar} className="fixed inset-0 z-40 bg-tinta/60 lg:hidden" />}
-      <aside className={`fixed inset-y-0 left-0 z-50 flex flex-col gap-3 overflow-y-auto bg-papel-2 p-3 shadow-2xl transition-transform lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 lg:shadow-none ${plegado ? 'w-[4.75rem]' : 'w-72'} ${abierto ? 'translate-x-0' : '-translate-x-full'}`} aria-label="Menú principal">
+      <aside className={`fixed inset-y-0 left-0 z-50 flex flex-col gap-3 [&>*]:shrink-0 overflow-y-auto bg-papel-2 p-3 shadow-2xl transition-transform lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 lg:shadow-none ${plegado ? 'w-[4.75rem]' : 'w-72'} ${abierto ? 'translate-x-0' : '-translate-x-full'}`} aria-label="Menú principal">
         <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-tinta to-tinta-3 p-3 text-white">
           <div className="fondo-puntos absolute inset-0 text-white/10" />
           <div className="relative flex items-center justify-between gap-2">
@@ -26,7 +26,7 @@ export default function Sidebar({ contadores, abierto, onCerrar }) {
             <button type="button" onClick={() => setPlegado(!plegado)} aria-label={plegado ? 'Ampliar menú' : 'Plegar menú'} className="hidden size-8 place-items-center rounded-lg bg-white/15 hover:bg-white/25 lg:grid"><Icono nombre={plegado ? 'ChevronRight' : 'ChevronLeft'} className="size-4" /></button>
           </div>
         </div>
-        <nav className="flex-1 space-y-2">
+        <nav className="flex-1 space-y-2 [&>*]:shrink-0">
           {categorias.map((c) => {
             const t = color(c.tono);
             const cerrada = cerradas[c.id];

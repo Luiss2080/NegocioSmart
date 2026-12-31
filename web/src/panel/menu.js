@@ -5,7 +5,7 @@ export const CATEGORIAS = [
   ] },
   { id: 'ventas', titulo: 'Ventas', subtitulo: 'Caja y tickets', icono: 'ShoppingCart', tono: 'menta', modulos: [
     { ruta: 'caja', titulo: 'Caja', icono: 'ShoppingCart', permiso: 'caja' },
-    { ruta: 'ventas', titulo: 'Historial de ventas', icono: 'ReceiptText', permiso: 'ventas', contador: 'ventas' },
+    { ruta: 'ventas', titulo: 'Historial', icono: 'ReceiptText', permiso: 'ventas', contador: 'ventas' },
     { ruta: 'arqueo', titulo: 'Arqueo y cierre', icono: 'Coins', permiso: 'cierres' },
     { ruta: 'cierres', titulo: 'Cierres hechos', icono: 'History', permiso: 'cierres', contador: 'cierres' },
   ] },
