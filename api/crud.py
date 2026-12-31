@@ -65,14 +65,14 @@ class Recurso:
         return jsonify({"items": [self._fila(f) for f in filas], "total": total, "pagina": pagina,
                         "por_pagina": por, "conteos": conteos})
 
-    def _validar(self, datos):
+    def _validar(self, datos, parcial=False):
         limpio = {}
         for c in self.campos:
             if c in datos:
                 v = datos[c]
                 limpio[self.col_activo if c == "activo" else c] = v.strip() if isinstance(v, str) else v
         for c in self.requeridos:
-            if limpio.get(c) in (None, ""):
+            if (not parcial or c in limpio) and limpio.get(c) in (None, ""):
                 raise ErrorApi(f"Falta completar: {c.replace('_', ' ')}")
         return limpio
 
@@ -100,7 +100,7 @@ class Recurso:
 
     def editar(self, id_):
         self._uno(id_)
-        datos = self._validar(request.get_json(silent=True) or {})
+        datos = self._validar(request.get_json(silent=True) or {}, parcial=True)
         if not datos:
             raise ErrorApi("No hay cambios para guardar")
         try:
