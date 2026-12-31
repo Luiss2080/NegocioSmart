@@ -31,7 +31,7 @@ export default function Pie() {
     <footer className="relative isolate overflow-hidden bg-tinta text-white">
       <BandaCierre />
       <div className="fondo-puntos pointer-events-none absolute inset-0 -z-10 text-white/[0.05]" />
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[1fr_1.6fr_1fr_1.1fr]">
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[1fr_1.5fr_0.9fr_1.3fr]">
         <div className="text-center lg:text-left">
           <div className="flex justify-center lg:justify-start"><Marca claro /></div>
           <p className="mt-4 text-sm text-white/70">Caja e inventario que funciona sin internet. Tú tienes la tienda, nosotros el orden.</p>
