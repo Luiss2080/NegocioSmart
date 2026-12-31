@@ -118,8 +118,7 @@ def sembrar(db, cuentas_dev=None, semilla=2026, dias=60) -> dict:
             " VALUES (?,?,?,?,?,?,?)",
             (nom, cont, f"+591 7000{i + 60:04d}", f"ventas@ejemplo-{i + 1}.bo", dire,
              f"{1020300000 + i * 137}", rubro))
-        ids_prov.append(con.lastrowid if False else con.execute(
-            "SELECT last_insert_rowid()").fetchone()[0])
+        ids_prov.append(con.execute("SELECT last_insert_rowid()").fetchone()[0])
 
     cuentas = cuentas_dev or {}
     nombres_rol = {"admin": ("Doña Rosa Mendoza", "admin"), "vendedor": ("Daniel Cuéllar", "vendedor"),
