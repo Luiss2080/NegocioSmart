@@ -131,3 +131,9 @@ build/
 
 # Mantener estructura de directorios vacíos
 !.gitkeep
+# Web / API
+.env
+data/
+logs/
+web/node_modules/
+web/dist/
