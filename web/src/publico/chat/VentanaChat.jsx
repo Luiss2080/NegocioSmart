@@ -38,7 +38,7 @@ export default function VentanaChat({ onCerrar }) {
         <a href={wa('Hola, vi la web de NegocioSmart')} target="_blank" rel="noreferrer" aria-label="Seguir por WhatsApp" className="grid size-10 place-items-center rounded-full bg-[#25D366] text-white"><IconoRed red={REDES[1]} className="size-5" /></a>
         <button type="button" onClick={onCerrar} aria-label="Cerrar chat" className="grid size-10 place-items-center rounded-full bg-white/10 hover:bg-white hover:text-tinta focus-visible:outline-2 focus-visible:outline-etiqueta"><Icono nombre="X" /></button>
       </header>
-      <div className="grid min-h-0 flex-1 sm:grid-cols-[19rem_1fr]">
+      <div className="grid min-h-0 flex-1 grid-cols-1 sm:grid-cols-[19rem_1fr]">
         <aside className="hidden min-h-0 overflow-y-auto border-r border-white/10 bg-tinta p-3 sm:block" aria-label="Preguntas frecuentes">
           <p className="mb-3 px-1 text-center text-xs font-bold uppercase tracking-widest text-etiqueta">Preguntas frecuentes</p>
           <ul className="space-y-2">
@@ -51,7 +51,7 @@ export default function VentanaChat({ onCerrar }) {
             ))}
           </ul>
         </aside>
-        <section className="flex min-h-0 flex-col bg-gradient-to-b from-tinta-2 to-tinta">
+        <section className="flex min-h-0 min-w-0 flex-col bg-gradient-to-b from-tinta-2 to-tinta">
           <div className="flex shrink-0 gap-2 overflow-x-auto border-b border-white/10 p-2 sm:hidden" aria-label="Preguntas frecuentes">
             {FAQ.map((f, i) => <button key={f.id} type="button" onClick={() => preguntar(i)} className="flex shrink-0 items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 text-xs font-bold"><Icono nombre={f.icono} className="size-3.5 text-etiqueta" />{f.pregunta}</button>)}
           </div>

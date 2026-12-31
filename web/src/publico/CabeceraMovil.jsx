@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Icono from '../componentes/Icono.jsx';
 import Redes from '../componentes/Redes.jsx';
@@ -8,6 +8,12 @@ import { wa } from './datos.js';
 /** Cajón del celular: grupos plegables, llamado principal, ingreso y redes. */
 export default function CabeceraMovil({ abierto, onCerrar }) {
   const [grupo, setGrupo] = useState(null);
+  useEffect(() => {
+    if (!abierto) return undefined;
+    const tecla = (e) => { if (e.key === 'Escape') onCerrar(); };
+    window.addEventListener('keydown', tecla);
+    return () => window.removeEventListener('keydown', tecla);
+  }, [abierto, onCerrar]);
   if (!abierto) return null;
   return (
     <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Menú">
