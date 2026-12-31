@@ -23,6 +23,28 @@ stock y ver reportes básicos en una sola computadora, sin internet. Es un **MVP
 la venta atómica y la matemática de dinero están cubiertas por tests, pero no hay login activo,
 facturación real ni exportación a PDF/Excel.
 
+## 🌐 Panel web y página de venta (nuevo)
+
+Además de la app de escritorio, NegocioSmart incluye una **API Flask** (`api/`) que reutiliza `database/` y
+`services/`, y un **panel web** con la **página pública de venta** (`web/`, Vite + React + Tailwind).
+Funciona sin internet: todo corre en tu computadora. Marca visual: ticket térmico (marino, naranja ticket, menta y amarillo etiqueta).
+
+- **Panel:** caja registradora, historial de ventas con anulación, arqueo por billetes bolivianos, inventario, categorías,
+  compras, clientes, proveedores, reportes de ganancia, usuarios con roles (Dueño, Cajero, Almacenero), ajustes y actividad.
+- **Web pública:** hero, simulador de caja, calculadora de ganancia, planes en Bs, preguntas, mascota con chat y WhatsApp.
+- Facturación y pagos (QR, tarjeta) son **simulados**; los datos de ejemplo son ficticios de Santa Cruz de la Sierra.
+
+```bash
+pip install -r requirements.txt
+cp .env.example .env                    # define NEGOCIOSMART_DEV_* con usuario:clave (solo desarrollo)
+python -m database.datos_ejemplo        # base de ejemplo en data/web.db
+python -m api                           # API y panel en http://127.0.0.1:50425 (sirve web/dist)
+cd web && npm install && npm run build  # o: npm run dev (puerto 50426, con proxy a la API)
+```
+
+Pruebas: `pytest` (núcleo y API) y `cd web && npm run lint && npm test`.
+La app de escritorio sigue funcionando; para que ambas usen la misma base, apunta `NEGOCIOSMART_DB` a `data/erp.db`.
+
 ## 🎬 Vista rápida
 
 No hay capturas: la interfaz es de escritorio (CustomTkinter) y no se pudo renderizar sin una sesión
