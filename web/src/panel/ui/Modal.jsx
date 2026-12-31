@@ -1,12 +1,12 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 const pila = [];
 
 /** Ventana modal. Escape cierra solo la de encima (pila global). */
 export default function Modal({ onCerrar, etiqueta, ancho = 'max-w-4xl', children }) {
-  const id = useRef({}).current;
+  const [id] = useState(() => ({}));
   const cerrar = useRef(onCerrar);
-  cerrar.current = onCerrar;
+  useEffect(() => { cerrar.current = onCerrar; });
   useEffect(() => {
     pila.push(id);
     const tecla = (e) => {

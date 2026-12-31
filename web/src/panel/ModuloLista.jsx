@@ -23,14 +23,13 @@ export default function ModuloLista({ config }) {
   const [modal, setModal] = useState(null);
 
   const cargar = useCallback(() => {
-    setCargando(true);
     api(config.ruta, { params }).then(setDatos).catch((e) => avisar(e.message, 'error')).finally(() => setCargando(false));
   }, [config.ruta, params, avisar]);
   useEffect(() => { cargar(); }, [cargar]);
 
-  const cambiar = (p) => setParams((x) => ({ ...x, ...p, pagina: p.pagina ?? 1 }));
+  const cambiar = (p) => { setCargando(true); setParams((x) => ({ ...x, ...p, pagina: p.pagina ?? 1 })); };
   const cerrar = () => setModal(null);
-  const alGuardar = () => { cerrar(); cargar(); };
+  const alGuardar = () => { cerrar(); setCargando(true); cargar(); };
   const acciones = [
     { id: 'ver', etiqueta: 'Ver', icono: 'Eye', alHacer: (f) => setModal({ t: 'ver', f }) },
     ...(edita && config.editable !== false ? [{ id: 'editar', etiqueta: 'Editar', icono: 'Pencil', alHacer: (f) => setModal({ t: 'editar', f }) }] : []),
@@ -44,7 +43,7 @@ export default function ModuloLista({ config }) {
   const nuevo = edita && config.campos ? (
     <button type="button" onClick={() => setModal({ t: 'nuevo' })} className="flex items-center gap-2 rounded-xl bg-ticket px-4 py-2.5 font-bold shadow-lg hover:bg-ticket-osc"><Icono nombre="Plus" className="size-5" />Nuevo {config.singular}</button>
   ) : null;
-  const refrescar = <button type="button" onClick={cargar} className="flex items-center gap-2 rounded-xl bg-white/15 px-4 py-2.5 font-bold hover:bg-white/25"><Icono nombre="RefreshCw" className="size-4" />Actualizar</button>;
+  const refrescar = <button type="button" onClick={() => { setCargando(true); cargar(); }} className="flex items-center gap-2 rounded-xl bg-white/15 px-4 py-2.5 font-bold hover:bg-white/25"><Icono nombre="RefreshCw" className="size-4" />Actualizar</button>;
 
   return (
     <div>

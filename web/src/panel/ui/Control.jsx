@@ -16,14 +16,15 @@ function Selector({ filtro, valor, onChange }) {
   );
 }
 
+const Etq = ({ icono, texto: t, children }) => (
+  <label className="block text-xs font-bold uppercase tracking-wider text-tinta/60">
+    <span className="mb-1 block text-center">{t}</span>
+    <span className="relative block"><Icono nombre={icono} className="pointer-events-none absolute left-3 top-1/2 z-10 size-4 -translate-y-1/2 text-ticket" />{children}</span>
+  </label>
+);
+
 /** Bloque «Control de…»: filtros, «Ordenar por» real sobre toda la lista y botón Buscar. */
 export default function Control({ titulo, texto, filtros = [], ordenes, params, onCambiar, onBuscar, onCopiar, onExportar, fechas }) {
-  const Etq = ({ icono, texto: t, children }) => (
-    <label className="block text-xs font-bold uppercase tracking-wider text-tinta/60">
-      <span className="mb-1 block text-center">{t}</span>
-      <span className="relative block"><Icono nombre={icono} className="pointer-events-none absolute left-3 top-1/2 z-10 size-4 -translate-y-1/2 text-ticket" />{children}</span>
-    </label>
-  );
   const campo = 'w-full rounded-xl border-2 border-tinta/10 bg-white py-2.5 pl-10 pr-3 font-semibold focus:border-ticket focus:outline-none';
   return (
     <section className="mb-6 rounded-3xl bg-white p-5 shadow-md ring-1 ring-tinta/10" aria-label={titulo}>

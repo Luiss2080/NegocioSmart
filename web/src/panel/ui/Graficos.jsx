@@ -36,16 +36,14 @@ const COLORES = ['#ff6b35', '#0fa37a', '#ffc93c', '#14233a', '#2c4a75'];
 /** Dona con leyenda. */
 export function Dona({ datos, nombreDe, valorDe }) {
   const total = datos.reduce((s, d) => s + valorDe(d), 0) || 1;
-  let acumulado = 0;
+  const inicios = datos.map((_, i) => datos.slice(0, i).reduce((s, d) => s + (valorDe(d) / total) * 100, 0));
   return (
     <div className="flex flex-col items-center gap-4 sm:flex-row">
       <svg viewBox="0 0 42 42" className="size-36 -rotate-90" role="img" aria-label="Gráfico de dona">
         <circle cx="21" cy="21" r="15.9" fill="none" stroke="#14233a10" strokeWidth="6" />
         {datos.map((d, i) => {
           const pct = (valorDe(d) / total) * 100;
-          const el = <circle key={i} cx="21" cy="21" r="15.9" fill="none" stroke={COLORES[i % COLORES.length]} strokeWidth="6" strokeDasharray={`${pct} ${100 - pct}`} strokeDashoffset={-acumulado} />;
-          acumulado += pct;
-          return el;
+          return <circle key={i} cx="21" cy="21" r="15.9" fill="none" stroke={COLORES[i % COLORES.length]} strokeWidth="6" strokeDasharray={`${pct} ${100 - pct}`} strokeDashoffset={-inicios[i]} />;
         })}
       </svg>
       <ul className="space-y-1.5 text-sm">
@@ -55,7 +53,7 @@ export function Dona({ datos, nombreDe, valorDe }) {
   );
 }
 
-export function Tarjeta({ titulo, icono, children, className = '' }) {
+export function Tarjeta({ titulo, children, className = '' }) {
   return (
     <section className={`rounded-3xl bg-white p-5 shadow-md ring-1 ring-tinta/10 ${className}`}>
       <h2 className="mb-4 text-center font-display text-lg font-extrabold">{titulo}</h2>

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import Icono from '../../componentes/Icono.jsx';
 import { api } from '../../lib/api.js';
-import { bs, fechaHora } from '../../lib/formato.js';
+import { bs } from '../../lib/formato.js';
 import CabeceraModulo from '../ui/CabeceraModulo.jsx';
 import Confirmar from '../ui/Confirmar.jsx';
 import { useAviso } from '../ui/Avisos.jsx';
@@ -64,7 +64,7 @@ export default function Arqueo({ onCambio }) {
           <p className={`flex items-center justify-center gap-2 rounded-2xl px-4 py-3 font-bold ${tonos[estado[0]]}`}><Icono nombre={estado[1]} className="size-5" />{estado[2]}</p>
           <label className="block text-left text-xs font-bold uppercase tracking-wider text-tinta/60"><span className="mb-1 block text-center">Nota (opcional)</span><input value={nota} onChange={(e) => setNota(e.target.value)} className="w-full rounded-xl border-2 border-tinta/10 px-3 py-2 text-center font-semibold normal-case focus:border-ticket focus:outline-none" /></label>
           <button type="button" disabled={contado === 0} onClick={() => setConfirmar(true)} className="flex w-full items-center justify-center gap-2 rounded-xl bg-tinta py-3 font-bold text-white hover:bg-tinta-3 disabled:opacity-40"><Icono nombre="Save" className="size-5" />Cerrar caja</button>
-          {hecho && <p role="status" className="rounded-xl bg-menta-claro px-3 py-2 text-sm font-bold text-menta-osc">Cierre guardado el {fechaHora(new Date(Date.now() - 4 * 3600000).toISOString().slice(0, 19))}: diferencia {bs(hecho.diferencia)}</p>}
+          {hecho && <p role="status" className="rounded-xl bg-menta-claro px-3 py-2 text-sm font-bold text-menta-osc">Cierre guardado: diferencia {bs(hecho.diferencia)}</p>}
         </aside>
       </div>
       {confirmar && (

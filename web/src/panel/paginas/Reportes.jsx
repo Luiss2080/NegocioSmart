@@ -13,7 +13,7 @@ export default function Reportes() {
   const [rango, setRango] = useState({ desde: sumarDias(hoy, -29), hasta: hoy });
   const [r, setR] = useState(null);
   const [error, setError] = useState('');
-  const cargar = useCallback(() => { setError(''); api('/reportes/resumen', { params: rango }).then(setR).catch((e) => setError(e.message)); }, [rango]);
+  const cargar = useCallback(() => { api('/reportes/resumen', { params: rango }).then((x) => { setError(''); setR(x); }).catch((e) => setError(e.message)); }, [rango]);
   useEffect(() => { cargar(); }, [cargar]);
   const rapido = (dias) => setRango({ desde: sumarDias(hoy, -dias), hasta: hoy });
   const campo = 'rounded-xl border-2 border-tinta/10 bg-white px-3 py-2 font-semibold focus:border-ticket focus:outline-none';

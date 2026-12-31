@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import Icono from '../componentes/Icono.jsx';
 import { bs } from '../lib/formato.js';
 import { billeteSugerido, cambio, desglosarCambio, totalCarrito } from '../lib/simulador.js';
@@ -16,7 +16,7 @@ export default function SimuladorCaja() {
   const total = totalCarrito(carrito);
   const sugerido = billeteSugerido(total);
   const vuelto = pago ? cambio(pago, total) : 0;
-  const desglose = useMemo(() => desglosarCambio(vuelto), [vuelto]);
+  const desglose = desglosarCambio(vuelto);
 
   const agregar = (p) => {
     setPago(null);
