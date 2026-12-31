@@ -34,6 +34,7 @@
 @keyframes latido { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
 
 html { scroll-behavior: smooth; }
+section[id] { scroll-margin-top: 6.5rem; }
 body { font-family: var(--font-sans); color: var(--color-tinta); background: var(--color-papel); -webkit-font-smoothing: antialiased; }
 
 @utility borde-ticket {
