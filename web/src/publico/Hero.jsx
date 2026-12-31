@@ -14,12 +14,12 @@ export default function Hero() {
       <BalanzaSello className="animate-flotar absolute left-6 top-24 -z-10 hidden size-28 text-etiqueta/30 lg:block" />
       <TiendaBarrio className="absolute -bottom-6 right-0 -z-10 hidden w-[44rem] max-w-none opacity-25 xl:block" />
       <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.15fr_0.85fr]">
-        <div className="text-center lg:text-left">
+        <div className="min-w-0 text-center lg:text-left">
           <span className="mb-5 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-sm font-semibold text-etiqueta ring-1 ring-white/15">
             <Icono nombre="Store" className="size-4" />Hecho para tiendas de barrio de Santa Cruz
           </span>
           <h1 className="font-display text-4xl font-extrabold leading-[1.05] sm:text-6xl">
-            Tu tienda, <span className="relative whitespace-nowrap text-etiqueta">cuadrada al centavo<span className="absolute -bottom-1 left-0 h-1.5 w-full rounded-full bg-ticket" /></span>.
+            Tu tienda, <span className="relative text-etiqueta sm:whitespace-nowrap">cuadrada al centavo<span className="absolute -bottom-1 left-0 h-1.5 w-full rounded-full bg-ticket" /></span>.
           </h1>
           <p className="mx-auto mt-6 max-w-xl text-lg text-white/80 lg:mx-0">
             Caja, inventario, compras y reportes en un solo sistema que funciona sin internet y se entiende desde el primer día.
@@ -46,8 +46,8 @@ export default function Hero() {
         </div>
         <div className="relative mx-auto flex w-full max-w-sm justify-center">
           <TicketVivo className="animate-flotar" />
-          <span className="animate-latido absolute -left-2 top-10 flex items-center gap-2 rounded-xl bg-menta px-3 py-2 text-sm font-bold shadow-lg"><Icono nombre="CircleCheck" className="size-4" />Stock al día</span>
-          <span className="animate-latido absolute -right-2 bottom-24 flex items-center gap-2 rounded-xl bg-etiqueta px-3 py-2 text-sm font-bold text-tinta shadow-lg [animation-delay:1s]"><Icono nombre="QrCode" className="size-4" />Cobro QR</span>
+          <span className="animate-latido absolute left-0 -top-3 flex sm:-left-4 items-center gap-2 rounded-xl bg-menta px-3 py-2 text-sm font-bold shadow-lg"><Icono nombre="CircleCheck" className="size-4" />Stock al día</span>
+          <span className="animate-latido absolute -bottom-4 right-0 flex sm:-right-2 items-center gap-2 rounded-xl bg-etiqueta px-3 py-2 text-sm font-bold text-tinta shadow-lg [animation-delay:1s]"><Icono nombre="QrCode" className="size-4" />Cobro QR</span>
         </div>
       </div>
     </section>
