@@ -9,7 +9,7 @@ export default {
   id: 'usuarios', modulo: 'usuarios', ruta: '/usuarios', rutaDetalle: '/usuarios', grupo: 'Administración', icono: 'UserCog',
   antetitulo: 'Administración · accesos', titulo: 'Usuarios', resalte: 'y roles', singular: 'usuario',
   texto: 'Dueño, cajero y almacenero: cada uno ve y hace solo lo que le toca.',
-  pestanas: PESTANAS_ACTIVO, camposSoloCrear: ['usuario', 'clave'],
+  pestanas: PESTANAS_ACTIVO, camposSoloCrear: ['usuario'],
   filtros: [{ param: 'rol', etiqueta: 'Rol', icono: 'ShieldCheck', opciones: ROLES }],
   ordenes: [orden('nombre', 'Nombre', 'A → Z', 'Z → A'), orden('rol', 'Rol', 'A → Z', 'Z → A'), orden('acceso', 'Último acceso', 'Más antiguo', 'Más reciente')],
   cifras: (r) => [
