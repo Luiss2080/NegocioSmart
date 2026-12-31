@@ -39,7 +39,7 @@ export default function Control({ titulo, texto, filtros = [], ordenes, params, 
         </div>
       </div>
       <form onSubmit={(e) => { e.preventDefault(); onBuscar(); }} className="grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
-        <div className="lg:col-span-2"><Etq icono="Search" texto="Buscar"><input className={campo} placeholder="Escribe para buscar" value={params.q || ''} onChange={(e) => onCambiar({ q: e.target.value })} /></Etq></div>
+        <div className={fechas ? "" : "lg:col-span-2"}><Etq icono="Search" texto="Buscar"><input className={campo} placeholder="Escribe para buscar" value={params.q || ''} onChange={(e) => onCambiar({ q: e.target.value })} /></Etq></div>
         {filtros.map((f) => <Etq key={f.param} icono={f.icono} texto={f.etiqueta}><Selector filtro={f} valor={params[f.param]} onChange={(v) => onCambiar({ [f.param]: v })} /></Etq>)}
         {fechas && (
           <>
