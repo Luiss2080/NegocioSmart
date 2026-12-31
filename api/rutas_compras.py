@@ -20,7 +20,8 @@ def listar():
     return listar_sql(SELECT, ["t.folio", "t.proveedor"],
                       {"fecha": "t.fecha_compra", "total": "t.total", "proveedor": "t.proveedor",
                        "folio": "t.folio"}, {"proveedor_id": "t.proveedor_id"},
-                      fechas=("fecha_compra",), col_fecha="t.fecha_compra")
+                      fechas=("fecha_compra",), col_fecha="t.fecha_compra",
+                      resumen="COUNT(*) n, ROUND(COALESCE(SUM(CASE WHEN t.estado='recibida' THEN t.total END),0),2) total, COALESCE(SUM(t.unidades),0) unidades, COALESCE(SUM(t.estado='anulada'),0) anuladas")
 
 
 @bp.get("/compras/<int:id_>")

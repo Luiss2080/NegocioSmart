@@ -15,7 +15,8 @@ USUARIOS = Recurso(
     ["t.usuario", "t.nombre", "t.email"], {"nombre": "t.nombre", "rol": "t.rol", "acceso": "t.ultimo_acceso"},
     select="SELECT id, usuario, nombre, email, rol, activo, ultimo_acceso, fecha_creacion FROM usuarios",
     filtros={"rol": "t.rol"}, requeridos=("usuario", "nombre", "rol"),
-    fechas=("ultimo_acceso", "fecha_creacion"), etiqueta="usuario")
+    fechas=("ultimo_acceso", "fecha_creacion"), etiqueta="usuario",
+    resumen="COUNT(*) n, COALESCE(SUM(t.rol='admin'),0) duenos, COALESCE(SUM(t.rol='vendedor'),0) cajeros, COALESCE(SUM(t.rol='almacen'),0) almaceneros")
 _crear, _editar, _borrar = USUARIOS.crear, USUARIOS.editar, USUARIOS.borrar
 
 
@@ -116,4 +117,5 @@ def guardar_ajustes():
 @requiere("ajustes")
 def actividad():
     return listar_sql("SELECT id, usuario, accion, entidad, detalle, fecha, accion estado FROM actividad",
-                      ["t.usuario", "t.detalle", "t.entidad"], {"fecha": "t.fecha"}, fechas=("fecha",))
+                      ["t.usuario", "t.detalle", "t.entidad"], {"fecha": "t.fecha"}, fechas=("fecha",),
+                      resumen="COUNT(*) n, COALESCE(SUM(t.accion='venta'),0) ventas, COALESCE(SUM(t.accion='anular'),0) anulaciones, COUNT(DISTINCT t.usuario) personas")

@@ -19,14 +19,18 @@ PRODUCTOS = Recurso(
             "THEN 'bajo' ELSE 'normal' END nivel "
             "FROM productos p LEFT JOIN categorias c ON c.id = p.categoria_id"),
     filtros={"categoria_id": "t.categoria_id", "nivel": "t.nivel"},
-    requeridos=("codigo", "nombre", "precio_venta"), etiqueta="producto")
+    requeridos=("codigo", "nombre", "precio_venta"), etiqueta="producto",
+    resumen=("COUNT(*) n, ROUND(COALESCE(SUM(t.stock_actual*t.precio_compra),0),2) valor, "
+             "COALESCE(SUM(t.nivel != 'normal'),0) criticos, COALESCE(SUM(t.nivel='agotado'),0) agotados, "
+             "ROUND(COALESCE(AVG((t.precio_venta-t.precio_compra)*100.0/NULLIF(t.precio_venta,0)),0),1) margen"))
 
 CATEGORIAS = Recurso(
     "categorias", "categorias", "categorias", ["nombre", "descripcion", "activo"],
     ["t.nombre", "t.descripcion"], {"nombre": "t.nombre", "productos": "t.productos"},
     select=("SELECT c.id, c.nombre, c.descripcion, c.activa activo, "
             "(SELECT COUNT(*) FROM productos p WHERE p.categoria_id = c.id AND p.activo = 1) productos "
-            "FROM categorias c"), requeridos=("nombre",), etiqueta="categoría", col_activo="activa")
+            "FROM categorias c"), requeridos=("nombre",), etiqueta="categoría", col_activo="activa",
+    resumen="COUNT(*) n, COALESCE(SUM(t.productos),0) productos, COALESCE(SUM(t.productos=0),0) vacias, COALESCE(MAX(t.productos),0) mayor")
 
 CLIENTES = Recurso(
     "clientes", "clientes", "clientes",
@@ -37,7 +41,8 @@ CLIENTES = Recurso(
             "LEFT JOIN (SELECT cliente_id, COUNT(*) n, ROUND(SUM(total),2) s, MAX(fecha_venta) u "
             "FROM ventas WHERE estado='completada' GROUP BY cliente_id) v ON v.cliente_id = c.id "
             "WHERE c.codigo IS NOT 'GENERAL'"),
-    requeridos=("nombre",), fechas=("ultima",), etiqueta="cliente")
+    requeridos=("nombre",), fechas=("ultima",), etiqueta="cliente",
+    resumen="COUNT(*) n, COALESCE(SUM(t.compras>0),0) activos, ROUND(COALESCE(SUM(t.gastado),0),2) gastado, COALESCE(SUM(t.compras),0) compras")
 
 PROVEEDORES = Recurso(
     "proveedores", "proveedores", "proveedores",
@@ -47,7 +52,8 @@ PROVEEDORES = Recurso(
     select=("SELECT p.*, COALESCE(c.n,0) compras, COALESCE(c.s,0) invertido FROM proveedores p "
             "LEFT JOIN (SELECT proveedor_id, COUNT(*) n, ROUND(SUM(total),2) s FROM compras "
             "WHERE estado='recibida' GROUP BY proveedor_id) c ON c.proveedor_id = p.id"),
-    filtros={"rubro": "t.rubro"}, requeridos=("nombre",), etiqueta="proveedor")
+    filtros={"rubro": "t.rubro"}, requeridos=("nombre",), etiqueta="proveedor",
+    resumen="COUNT(*) n, COALESCE(SUM(t.compras),0) compras, ROUND(COALESCE(SUM(t.invertido),0),2) invertido, COUNT(DISTINCT t.rubro) rubros")
 
 for recurso in (PRODUCTOS, CATEGORIAS, CLIENTES, PROVEEDORES):
     recurso.registrar(bp)

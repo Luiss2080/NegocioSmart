@@ -6,7 +6,7 @@ from api.nucleo import a_bolivia, db
 
 
 def listar_sql(select, busqueda, orden, filtros=None, col_estado="estado", fechas=(),
-               col_fecha=None):
+               col_fecha=None, resumen=None):
     """Aplica búsqueda, filtros, rango de fechas, pestaña, orden y página sobre `select`."""
     cond, par = [], []
     q = request.args.get("q", "").strip()
@@ -48,5 +48,8 @@ def listar_sql(select, busqueda, orden, filtros=None, col_estado="estado", fecha
         for k in fechas:
             d[k] = a_bolivia(d.get(k))
         items.append(d)
+    resumen_datos = None
+    if resumen:
+        resumen_datos = dict(con.execute(f"SELECT {resumen} FROM ({select}) t").fetchone())
     return jsonify({"items": items, "total": total, "pagina": pagina, "por_pagina": por,
-                    "conteos": conteos})
+                    "conteos": conteos, "resumen": resumen_datos})

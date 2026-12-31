@@ -30,7 +30,9 @@ def listar():
     return listar_sql(
         SELECT_VENTAS, ["t.folio", "t.cliente"],
         {"fecha": "t.fecha_venta", "total": "t.total", "folio": "t.folio", "cliente": "t.cliente"},
-        {"metodo_pago": "t.metodo_pago"}, fechas=("fecha_venta",), col_fecha="t.fecha_venta")
+        {"metodo_pago": "t.metodo_pago"}, fechas=("fecha_venta",), col_fecha="t.fecha_venta",
+        resumen="COUNT(*) n, ROUND(COALESCE(SUM(CASE WHEN t.estado='completada' THEN t.total END),0),2) total, "
+                "COALESCE(SUM(t.estado='anulada'),0) anuladas, COALESCE(SUM(t.metodo_pago='qr'),0) qr")
 
 
 def _detalle(id_):
@@ -106,4 +108,5 @@ def cierres():
         "CASE WHEN c.diferencia = 0 THEN 'cuadrado' WHEN c.diferencia > 0 THEN 'sobrante' "
         "ELSE 'faltante' END estado FROM cierres_caja c LEFT JOIN usuarios u ON u.id = c.usuario_id",
         ["t.cajero"], {"fecha": "t.fecha_cierre", "diferencia": "t.diferencia"},
-        fechas=("fecha_cierre",))
+        fechas=("fecha_cierre",),
+        resumen="COUNT(*) n, COALESCE(SUM(t.estado='cuadrado'),0) cuadrados, ROUND(COALESCE(SUM(t.diferencia),0),2) diferencia, ROUND(COALESCE(SUM(t.contado_efectivo),0),2) contado")

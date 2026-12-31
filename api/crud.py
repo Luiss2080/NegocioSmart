@@ -11,7 +11,8 @@ class Recurso:
     """Describe una tabla y registra sus rutas REST en un blueprint."""
 
     def __init__(self, nombre, tabla, modulo, campos, busqueda, orden, select=None,
-                 filtros=None, requeridos=(), fechas=(), etiqueta=None, col_activo="activo"):
+                 filtros=None, requeridos=(), fechas=(), etiqueta=None, col_activo="activo", resumen=None):
+        self.resumen = resumen
         self.col_activo = col_activo
         self.nombre, self.tabla, self.modulo = nombre, tabla, modulo
         self.campos, self.busqueda, self.orden = campos, busqueda, orden
@@ -62,8 +63,12 @@ class Recurso:
         filas = db().connection.execute(
             f"{sql} ORDER BY {col} {sentido}, id DESC LIMIT ? OFFSET ?", par + [por, (pagina - 1) * por]
         ).fetchall()
+        resumen = None
+        if self.resumen:
+            resumen = dict(db().connection.execute(
+                f"SELECT {self.resumen} FROM ({self.select}) AS t WHERE t.activo = 1").fetchone())
         return jsonify({"items": [self._fila(f) for f in filas], "total": total, "pagina": pagina,
-                        "por_pagina": por, "conteos": conteos})
+                        "por_pagina": por, "conteos": conteos, "resumen": resumen})
 
     def _validar(self, datos, parcial=False):
         limpio = {}

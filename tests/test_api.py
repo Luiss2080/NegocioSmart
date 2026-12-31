@@ -153,3 +153,14 @@ def test_chat_y_demo_publicos(cliente):
     assert cliente.post("/api/publico/demo", json={"nombre": "A", "telefono": "x"}).status_code == 400
     ok = cliente.post("/api/publico/demo", json={"nombre": "Rosa", "telefono": "+591 70000001"})
     assert ok.status_code == 201
+
+
+def test_resumenes_y_contadores_son_reales(cliente):
+    h = entrar(cliente)
+    c = cliente.get("/api/contadores", headers=h).get_json()
+    assert c["productos"] == 40 and c["clientes"] == 24 and c["proveedores"] == 7
+    for ruta in ("productos", "categorias", "clientes", "proveedores", "usuarios", "ventas", "compras",
+                 "caja/cierres", "actividad"):
+        r = cliente.get(f"/api/{ruta}", headers=h).get_json()
+        assert r["resumen"] and r["resumen"]["n"] >= 0, ruta
+    assert cliente.get("/api/productos", headers=h).get_json()["resumen"]["n"] == 40

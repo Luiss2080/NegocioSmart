@@ -84,3 +84,23 @@ def dashboard():
                             "AND date(fecha_compra,'-4 hours') >= ?",
                             ((hoy - timedelta(days=29)).isoformat(),))["t"],
     })
+
+
+@bp.get("/contadores")
+@requiere("dashboard")
+def contadores():
+    """Números para los contadores del menú lateral."""
+    def n(sql):
+        return _uno(sql)["c"]
+    return jsonify({
+        "productos": n("SELECT COUNT(*) c FROM productos WHERE activo=1"),
+        "categorias": n("SELECT COUNT(*) c FROM categorias WHERE activa=1"),
+        "clientes": n("SELECT COUNT(*) c FROM clientes WHERE activo=1 AND codigo IS NOT 'GENERAL'"),
+        "proveedores": n("SELECT COUNT(*) c FROM proveedores WHERE activo=1"),
+        "compras": n("SELECT COUNT(*) c FROM compras WHERE estado='recibida'"),
+        "ventas": n("SELECT COUNT(*) c FROM ventas WHERE estado='completada' AND "
+                    "date(fecha_venta,'-4 hours') = date('now','-4 hours')"),
+        "cierres": n("SELECT COUNT(*) c FROM cierres_caja"),
+        "usuarios": n("SELECT COUNT(*) c FROM usuarios WHERE activo=1"),
+        "actividad": n("SELECT COUNT(*) c FROM actividad"),
+    })
