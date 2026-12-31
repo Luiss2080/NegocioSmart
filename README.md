@@ -12,9 +12,10 @@
   <p>
     <a href="#-inicio-rápido">Inicio rápido</a> ·
     <a href="#-características">Características</a> ·
-    <a href="#-arquitectura">Arquitectura</a> ·
+    <a href="#️-arquitectura">Arquitectura</a> ·
     <a href="#-pruebas">Pruebas</a> ·
-    <a href="#-lo-que-todavía-no-existe">Limitaciones</a>
+    <a href="#-lo-que-todavía-no-existe">Limitaciones</a> ·
+    <a href="#-contribuir">Contribuir</a>
   </p>
 </div>
 
@@ -47,15 +48,33 @@ La app de escritorio sigue funcionando; para que ambas usen la misma base, apunt
 
 ## 🎬 Vista rápida
 
-No hay capturas: la interfaz es de escritorio (CustomTkinter) y no se pudo renderizar sin una sesión
-gráfica interactiva. Flujo principal, tal como lo implementa `main.py`:
+Capturas reales de la aplicación en ejecución, tomadas en una pantalla virtual de Linux (Xvfb). El marco de la ventana y las fuentes pueden variar en Windows o macOS. Los datos son los de ejemplo que trae la app.
+
+<table>
+  <tr>
+    <td align="center" valign="top" width="100%"><a href="docs/screenshots/dashboard.png"><img src="docs/screenshots/dashboard.png" width="100%" alt="Dashboard con ventas de hoy, productos, clientes e items vendidos, y el menú lateral" /></a><br /><sub>Dashboard con el resumen del día</sub></td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td align="center" valign="top" width="50%"><a href="docs/screenshots/catalogo.png"><img src="docs/screenshots/catalogo.png" width="100%" alt="Catálogo con cinco productos, precio, stock, estado y acciones" /></a><br /><sub>Catálogo: precio, stock y estado de cada producto</sub></td>
+    <td align="center" valign="top" width="50%"><a href="docs/screenshots/punto-de-venta.png"><img src="docs/screenshots/punto-de-venta.png" width="100%" alt="Punto de venta con tres productos en el carrito y un total de 186.97" /></a><br /><sub>Caja/POS: carrito con el total calculado</sub></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="50%"><a href="docs/screenshots/reportes.png"><img src="docs/screenshots/reportes.png" width="100%" alt="Centro de reportes con seis informes y botones Generar" /></a><br /><sub>Estadísticas: los seis reportes disponibles</sub></td>
+    <td align="center" valign="top" width="50%"><a href="docs/screenshots/configuracion.png"><img src="docs/screenshots/configuracion.png" width="100%" alt="Configuración con nombre, tipo de negocio, moneda e interruptores" /></a><br /><sub>Configuración del negocio y del sistema</sub></td>
+  </tr>
+</table>
+
+Flujo principal, tal como lo implementa `main.py` (imágenes en [Capturas](#-vista-rápida)):
 
 ```text
 python main.py
  |
  |- 1ª vez: crea data/erp.db, siembra un catálogo de ejemplo
- |- Menú lateral: Dashboard | Productos | Punto de Venta | Clientes | Reportes | Configuración | Usuarios | Salir
- `- Punto de Venta: buscar producto -> carrito -> "Procesar Venta"
+ |- Menú lateral: Dashboard | Catálogo | Caja/POS | Clientes | Estadísticas | Compras | Stock | Business Intel | Configuración | Ayuda | Salir
+ `- Caja/POS: buscar producto -> carrito -> "Procesar Venta"
       -> una transacción SQLite descuenta stock y registra ventas + detalle_ventas
          (si una línea no tiene stock, no se aplica nada)
 ```
@@ -105,8 +124,8 @@ python verificar_entorno.py    # opcional: comprueba que el entorno esté comple
 python main.py
 ```
 
-> La aplicación gráfica no se ejecutó al preparar este README (CustomTkinter no estaba instalado);
-> los tests sí se ejecutaron.
+> La aplicación gráfica se abrió y se recorrió en Linux con Python 3.12 y CustomTkinter 5.2.2 y 6.0.0.
+> Los tests se ejecutaron en una revisión anterior.
 
 <details>
 <summary>Estructura de carpetas</summary>
@@ -161,6 +180,13 @@ desde safety 3.x, y bandit y la salida JSON de pip-audit no bloquean).
 
 ## 🚧 Lo que todavía no existe
 
+- **El botón "Procesar Venta" no se ve en Caja/POS**: existe en `main.py`, pero queda recortado por debajo
+  de "Limpiar" incluso al agrandar la ventana (comprobado en Linux con CustomTkinter 5.2.2 y 6.0.0), así que
+  desde esa pantalla no se pudo cerrar una venta. `procesar_venta_atomica` sí está cubierta por los tests.
+- El botón **"+ Nuevo Producto" del Catálogo** solo muestra un aviso de "en desarrollo"; el formulario de alta
+  está, según el código, en las acciones rápidas del Dashboard.
+- **Cifras de demostración fijas en el código**: las ventas iniciales del Dashboard, las órdenes de Compras y
+  los indicadores de Business Intel no salen de la base de datos.
 - Pantalla de login y control de acceso por rol en la interfaz.
 - Exportación real a PDF y Excel: `reportlab` y `openpyxl` están declaradas, pero sin uso. El módulo
   `modules/reportes.py` trabaja con datos de demostración y su PDF está simulado; sí funciona el
@@ -172,6 +198,10 @@ desde safety 3.x, y bandit y la salida JSON de pip-audit no bloquean).
   `config.ini` (`INVOICE`, `POS`), sin funcionalidad completa que las respalde.
 - `main.py` es un archivo monolítico de casi 4000 líneas; la lógica separada en `services/`,
   `database/` y `utils/` es la parte con tests.
+
+## 🤝 Contribuir
+
+¡Las contribuciones son bienvenidas! Para errores o ideas, abre un [issue](../../issues/new). Para cambios de código, haz un fork, crea una rama y envía un pull request explicando qué cambia y cómo lo probaste.
 
 ## 📄 Licencia
 

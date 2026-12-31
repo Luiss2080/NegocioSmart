@@ -1124,7 +1124,7 @@ class NegocioSmartApp:
         self.pos_search.bind("<Return>", self._buscar_producto_pos)
         
         # Lista de productos disponibles
-        productos_list_frame = ctk.CTkScrollableFrame(left_panel, height=400)
+        productos_list_frame = ctk.CTkScrollableFrame(left_panel, height=270)
         productos_list_frame.pack(fill="both", expand=True, padx=15, pady=15)
         
         for producto in self.productos:
@@ -1168,11 +1168,11 @@ class NegocioSmartApp:
         
         # Lista del carrito
         self.carrito_frame = ctk.CTkScrollableFrame(right_panel, height=300)
-        self.carrito_frame.pack(fill="both", expand=True, padx=15, pady=10)
+        # Se empaqueta al final: así la lista ocupa solo el espacio que dejan
+        # el total y los botones, que nunca quedan recortados
         
         # Total
         self.total_frame = ctk.CTkFrame(right_panel)
-        self.total_frame.pack(fill="x", padx=15, pady=10)
         
         self.total_label = ctk.CTkLabel(
             self.total_frame,
@@ -1184,7 +1184,9 @@ class NegocioSmartApp:
         
         # Botones de acción
         buttons_frame = ctk.CTkFrame(right_panel, fg_color="transparent")
-        buttons_frame.pack(fill="x", padx=15, pady=15)
+        buttons_frame.pack(side="bottom", fill="x", padx=15, pady=15)
+        self.total_frame.pack(side="bottom", fill="x", padx=15, pady=10)
+        self.carrito_frame.pack(fill="both", expand=True, padx=15, pady=10)
         
         btn_limpiar = ctk.CTkButton(
             buttons_frame,
