@@ -185,7 +185,9 @@ def cuentas_desde_entorno() -> dict:
 
 
 if __name__ == "__main__":
+    from api.__main__ import cargar_env
     from api.nucleo import abrir_db
+    cargar_env()
     ruta = os.environ.get("NEGOCIOSMART_DB", "data/web.db")
     manager = abrir_db(ruta)
     print(sembrar(manager, cuentas_desde_entorno()))
