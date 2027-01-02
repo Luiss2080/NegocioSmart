@@ -6,7 +6,7 @@
   <img src="https://img.shields.io/badge/python-3.8%2B-blue?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.8+" />
   <img src="https://img.shields.io/badge/customtkinter-%E2%89%A55.2-green?style=for-the-badge" alt="CustomTkinter 5.2+" />
   <img src="https://img.shields.io/badge/sqlite-3-003B57?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQLite" />
-  <img src="https://img.shields.io/badge/tests-37%20pasan-brightgreen?style=for-the-badge" alt="37 tests pasan" />
+  <img src="https://img.shields.io/badge/tests-57%20pasan-brightgreen?style=for-the-badge" alt="57 tests pasan" />
   <img src="https://github.com/Luiss2080/NegocioSmart/actions/workflows/test.yml/badge.svg" alt="CI" />
   <img src="https://img.shields.io/badge/licencia-MIT%20%2B%20t%C3%A9rminos-red?style=for-the-badge" alt="Licencia MIT con términos adicionales" />
   <p>
@@ -167,7 +167,7 @@ pip install -r requirements.txt -r requirements-dev.txt
 pytest -v
 ```
 
-**37 tests** (verificado: 37 passed) sobre las zonas de mayor riesgo: matemática de dinero
+**57 tests** de Python (más los de la web con `npm test`) sobre las zonas de mayor riesgo: matemática de dinero
 (descuentos del 100 %, mayores al importe, cantidades negativas o cero), venta atómica (sobreventa,
 carritos mixtos con una línea sin stock, ventas seguidas), consultas SQL parametrizadas, hashing de
 contraseñas y validadores. Los tests de base de datos usan un SQLite real temporal. La CI
