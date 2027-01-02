@@ -22,7 +22,7 @@ export default function Hero() {
             <Icono nombre="Store" className="size-4" />Hecho para tiendas de barrio de Santa Cruz
           </span>
           <h1 className="font-display text-4xl font-extrabold leading-[1.05] sm:text-6xl">
-            Tu tienda, <span className="relative text-etiqueta sm:whitespace-nowrap">cuadrada al centavo<span className="absolute -bottom-1 left-0 h-1.5 w-full rounded-full bg-ticket" /></span>.
+            Tu tienda, <span className="relative inline-block text-etiqueta sm:whitespace-nowrap">cuadrada al centavo<span className="absolute -bottom-1 left-0 h-1.5 w-full rounded-full bg-ticket" /></span>.
           </h1>
           <p className="mx-auto mt-6 max-w-xl text-lg text-white/80 lg:mx-0">
             Caja, inventario, compras y reportes en un solo sistema que funciona sin internet y se entiende desde el primer día.
