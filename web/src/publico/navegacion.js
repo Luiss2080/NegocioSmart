@@ -5,6 +5,8 @@ export const GRUPOS = [
     { icono: 'Boxes', titulo: 'Inventario vivo', texto: 'Stock que baja solo y avisa antes de agotarse', a: '/#modulos' },
     { icono: 'Coins', titulo: 'Arqueo por billetes', texto: 'Cuenta Bs 200 a 50 centavos y cuadra la caja', a: '/#funciones' },
     { icono: 'ChartNoAxesCombined', titulo: 'Ganancia real', texto: 'Ventas menos costo, por día y por producto', a: '/#ganancia' },
+    { icono: 'Wallet', titulo: 'Libreta de fiado', texto: 'Quién debe y desde cuándo', a: '/#barrio' },
+    { icono: 'PackagePlus', titulo: 'Pedido sugerido', texto: 'Qué reponer y a quién pedirlo', a: '/#barrio' },
   ] },
   { id: 'pruebalo', texto: 'Pruébalo', titulo: 'Míralo funcionando', items: [
     { icono: 'ReceiptText', titulo: 'Simulador de caja', texto: 'Arma un ticket y mira el cambio', a: '/#probar' },
@@ -13,7 +15,7 @@ export const GRUPOS = [
   ] },
   { id: 'tiendas', texto: 'Para quién', titulo: 'Hecho para el barrio', items: [
     { icono: 'Store', titulo: 'Tiendas de barrio', texto: 'La esquina de siempre, con orden', a: '/#planes' },
-    { icono: 'ShoppingCart', titulo: 'Minimarkets', texto: 'Varias cajas y cierres por cajero', a: '/#planes' },
+    { icono: 'ShoppingCart', titulo: 'Minimarkets', texto: 'Varias cajas y cierres por cajero', a: '/#casos' },
     { icono: 'Truck', titulo: 'Con proveedores', texto: 'Compras que suman stock solas', a: '/#modulos' },
   ] },
   { id: 'ayuda', texto: 'Ayuda', titulo: 'Resolvemos tus dudas', items: [
