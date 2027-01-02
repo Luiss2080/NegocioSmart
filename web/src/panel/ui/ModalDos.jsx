@@ -13,7 +13,9 @@ export default function ModalDos({ onCerrar, tono = 'ticket', icono, inicial, ti
       <div className="grid md:grid-cols-[17rem_1fr]">
         <aside className={`relative flex flex-col items-center gap-4 overflow-hidden bg-gradient-to-b p-6 text-center ${c.panel}`}>
           <div className="fondo-puntos absolute inset-0 opacity-10" />
-          <span className="relative grid size-20 place-items-center rounded-3xl bg-white/20 font-display text-3xl font-extrabold ring-4 ring-white/25">
+          <span aria-hidden="true" className="absolute -right-10 -top-10 size-32 rounded-full bg-white/15" />
+          <span aria-hidden="true" className="absolute -bottom-12 -left-12 size-40 rounded-full bg-white/10" />
+          <span className="animate-flotar relative grid size-20 place-items-center rounded-3xl bg-white/20 font-display text-3xl font-extrabold ring-4 ring-white/25">
             {inicial ? inicial : <Icono nombre={icono} className="size-9" />}
           </span>
           <div className="relative">
