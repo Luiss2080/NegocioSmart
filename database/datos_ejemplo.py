@@ -171,6 +171,16 @@ def sembrar(db, cuentas_dev=None, semilla=2026, dias=60) -> dict:
         for pid, c, k in lin:
             con.execute("INSERT INTO detalle_compras (compra_id, producto_id, cantidad, costo_unitario,"
                         " subtotal) VALUES (?,?,?,?,?)", (cur.lastrowid, pid, c, k, round(c * k, 2)))
+    if not con.execute("SELECT COUNT(*) FROM fiados").fetchone()[0]:
+        anotados = [(0, 86.5, 20.0, "Abarrotes de la semana", 9), (3, 42.0, 0, "Leche y pan", 4),
+                    (7, 128.0, 50.0, "Canasta del mes", 21), (11, 18.5, 0, "Gaseosa y galletas", 1),
+                    (15, 64.0, 64.0, "Detergente y aceite", 12)]
+        for pos, cargo, abono, detalle, atras in anotados:
+            fecha = _utc(ahora - timedelta(days=atras))
+            for tipo, monto, texto in (("cargo", cargo, detalle), ("abono", abono, "Pago en efectivo")):
+                if monto:
+                    con.execute("INSERT INTO fiados (cliente_id, tipo, monto, detalle, fecha) VALUES (?,?,?,?,?)",
+                                (ids_cli[pos], tipo, monto, texto, fecha))
     con.commit()
     return {"productos": len(ids_prod), "clientes": len(ids_cli), "ventas": n_ventas}
 
