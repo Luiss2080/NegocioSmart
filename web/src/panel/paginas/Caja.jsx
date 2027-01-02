@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import Articulo from '../../componentes/Articulo.jsx';
 import Icono from '../../componentes/Icono.jsx';
 import { api } from '../../lib/api.js';
 import { bs, fechaHora } from '../../lib/formato.js';
@@ -73,8 +74,8 @@ export default function Caja({ onCambio }) {
             <ul className="grid max-h-[34rem] grid-cols-2 gap-3 overflow-y-auto pr-1 sm:grid-cols-3 2xl:grid-cols-4">
               {lista.map((p) => (
                 <li key={p.id}>
-                  <button type="button" disabled={p.stock_actual <= 0} onClick={() => agregar(p)} className="flex h-full w-full flex-col items-center gap-1 rounded-2xl border-2 border-tinta/10 bg-papel p-3 text-center transition hover:-translate-y-1 hover:border-ticket hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-40">
-                    <span className="grid size-10 place-items-center rounded-xl bg-ticket-claro text-ticket-osc"><Icono nombre="Package" className="size-5" /></span>
+                  <button type="button" disabled={p.stock_actual <= 0} onClick={() => agregar(p)} className="group flex h-full w-full flex-col items-center gap-1 rounded-2xl border-2 border-tinta/10 bg-papel p-3 text-center transition hover:-translate-y-1 hover:border-ticket hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-40">
+                    <span className="grid size-16 place-items-center rounded-2xl bg-white shadow-inner transition group-hover:rotate-3 group-hover:scale-110"><Articulo nombre={p.nombre} className="size-14" /></span>
                     <span className="text-sm font-bold leading-tight">{p.nombre}</span>
                     <b className="whitespace-nowrap font-mono text-menta-osc">{bs(p.precio_venta)}</b>
                     <span className={`text-xs font-semibold ${p.nivel === 'normal' ? 'text-tinta/50' : 'text-ticket-osc'}`}>{p.stock_actual <= 0 ? 'Agotado' : `Quedan ${p.stock_actual}`}</span>
@@ -84,11 +85,11 @@ export default function Caja({ onCambio }) {
             </ul>
           )}
         </section>
-        <aside className="h-fit rounded-3xl bg-papel-2 p-5 font-mono shadow-md ring-1 ring-tinta/10 xl:sticky xl:top-20">
+        <aside className="borde-ticket h-fit rounded-t-3xl pb-8 bg-papel-2 p-5 font-mono shadow-md ring-1 ring-tinta/10 xl:sticky xl:top-20">
           <h2 className="text-center font-display text-xl font-extrabold">Ticket actual</h2>
           <hr className="my-3 border-dashed border-tinta/30" />
           {carrito.length === 0 ? <p className="py-8 text-center text-sm text-tinta/60">Aún no hay productos en el ticket.</p> : (
-            <ul className="max-h-64 space-y-2 overflow-y-auto text-sm">
+            <ul className="max-h-64 space-y-2 [&>li]:animate-entrar overflow-y-auto text-sm">
               {carrito.map((l) => (
                 <li key={l.id} className="flex items-center justify-between gap-2">
                   <span className="min-w-0 flex-1 truncate">{l.nombre}</span>
