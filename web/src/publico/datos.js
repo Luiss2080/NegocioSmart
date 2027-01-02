@@ -31,6 +31,8 @@ export const MODULOS = [
   { icono: 'ChartPie', titulo: 'Reportes', texto: 'Ventas, ganancia, horas fuertes y productos estrella.' },
   { icono: 'ShieldCheck', titulo: 'Usuarios y roles', texto: 'Dueño, cajero y almacenero, cada uno con lo suyo.' },
   { icono: 'Settings', titulo: 'Ajustes', texto: 'Datos del negocio, impuesto y pie del ticket.' },
+  { icono: 'Wallet', titulo: 'Libreta de fiado', texto: 'Quién debe, desde cuándo y su recordatorio.' },
+  { icono: 'PackagePlus', titulo: 'Pedido sugerido', texto: 'Qué reponer y a qué proveedor pedirlo.' },
 ];
 
 export const PASOS = [
@@ -45,10 +47,10 @@ export const PLANES = [
   { nombre: 'Mercado', precio: 399, texto: 'Para minimarkets con varias cajas', items: ['Cajas ilimitadas', 'Cierres y arqueos por cajero', 'Capacitación en tienda', 'Prioridad en soporte'], color: 'etiqueta' },
 ];
 
-export const TESTIMONIOS = [
-  { nombre: 'Rosa Mendoza', tienda: 'Tienda «La Esquinita», Hamacas', texto: 'Antes cuadraba la caja con calculadora y miedo. Ahora sé al centavo qué falta.' },
-  { nombre: 'Carlos Justiniano', tienda: 'Minimarket «Don Carlos», Sirari', texto: 'El aviso de stock bajo me salvó de quedarme sin gaseosas un sábado.' },
-  { nombre: 'Lucía Cuéllar', tienda: 'Abarrotes «Los Tajibos», Urbarí', texto: 'Mi hijo atiende de noche y con su usuario de cajero no toca lo demás.' },
+export const CASOS = [
+  { rol: 'Dueña o dueño', icono: 'ShieldCheck', escena: 'grafico', pasos: [['08:00', 'Miras qué se está acabando y mandas el pedido por WhatsApp.'], ['14:00', 'Revisas quién te debe en la libreta y les recuerdas con buen trato.'], ['21:00', 'Cierras la caja por billetes y ves la ganancia real del día.']] },
+  { rol: 'Cajera o cajero', icono: 'ShoppingCart', escena: 'caja', pasos: [['07:30', 'Entras con tu usuario y solo ves la caja y tus clientes.'], ['12:00', 'Cobras con efectivo o QR y el cambio sale calculado.'], ['19:00', 'Anotas el fiado del vecino sin buscar el cuaderno.']] },
+  { rol: 'Almacén', icono: 'Boxes', escena: 'camion', pasos: [['09:00', 'Recibes la mercadería y registras la compra: el stock sube solo.'], ['11:00', 'Ves los productos bajo el mínimo, ordenados por urgencia.'], ['16:00', 'Comparas lo invertido con cada proveedor.']] },
 ];
 
 export const PREGUNTAS = [
