@@ -32,7 +32,7 @@ export const ETIQUETAS = {
   recibida: 'Recibida', admin: 'Dueño', vendedor: 'Cajero', almacen: 'Almacenero', agotado: 'Agotado',
   bajo: 'Stock bajo', normal: 'Stock normal', cuadrado: 'Cuadrado', sobrante: 'Sobrante',
   faltante: 'Faltante', ingreso: 'Ingreso', crear: 'Creación', editar: 'Edición', desactivar: 'Baja',
-  venta: 'Venta', anular: 'Anulación', compra: 'Compra', cierre: 'Cierre de caja', demo: 'Pedido de demo',
+  venta: 'Venta', fiado: 'Fiado', cargo: 'Fiado anotado', abono: 'Abono', anular: 'Anulación', compra: 'Compra', cierre: 'Cierre de caja', demo: 'Pedido de demo',
 };
 
 export const etiqueta = (clave) => ETIQUETAS[clave] || clave || 'Sin dato';
