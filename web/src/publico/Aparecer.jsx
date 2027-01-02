@@ -9,7 +9,8 @@ export default function Aparecer({ children, retraso = 0, className = '' }) {
     if (!el || typeof IntersectionObserver === 'undefined') { setVisible(true); return undefined; }
     const o = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setVisible(true); o.disconnect(); } }, { threshold: 0.12 });
     o.observe(el);
-    return () => o.disconnect();
+    const respaldo = setTimeout(() => setVisible(true), 2500);
+    return () => { o.disconnect(); clearTimeout(respaldo); };
   }, []);
   return (
     <div ref={ref} style={{ animationDelay: `${retraso}ms` }}
