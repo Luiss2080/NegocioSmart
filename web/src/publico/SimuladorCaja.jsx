@@ -1,12 +1,13 @@
 import { useState } from 'react';
+import Articulo from '../componentes/Articulo.jsx';
 import Icono from '../componentes/Icono.jsx';
 import { bs } from '../lib/formato.js';
 import { billeteSugerido, cambio, desglosarCambio, totalCarrito } from '../lib/simulador.js';
 
 const PRODUCTOS = [
-  { id: 1, nombre: 'Leche 1 L', precio: 9, icono: 'Package' }, { id: 2, nombre: 'Pan de batalla', precio: 0.6, icono: 'Package' },
-  { id: 3, nombre: 'Gaseosa 2 L', precio: 12, icono: 'Package' }, { id: 4, nombre: 'Arroz 1 kg', precio: 10.5, icono: 'Package' },
-  { id: 5, nombre: 'Aceite 900 ml', precio: 20, icono: 'Package' }, { id: 6, nombre: 'Huevos x 30', precio: 30, icono: 'Package' },
+  { id: 1, nombre: 'Leche 1 L', precio: 9 }, { id: 2, nombre: 'Pan de batalla', precio: 0.6 },
+  { id: 3, nombre: 'Gaseosa 2 L', precio: 12 }, { id: 4, nombre: 'Arroz 1 kg', precio: 10.5 },
+  { id: 5, nombre: 'Aceite 900 ml', precio: 20 }, { id: 6, nombre: 'Huevos x 30', precio: 30 },
 ];
 
 /** Pieza interactiva: arma un ticket, elige el billete y mira el cambio. */
@@ -33,7 +34,7 @@ export default function SimuladorCaja() {
           {PRODUCTOS.map((p) => (
             <button key={p.id} type="button" onClick={() => agregar(p)}
               className="group flex flex-col items-center gap-1 rounded-2xl border-2 border-tinta/10 bg-papel px-2 py-4 text-center transition hover:-translate-y-1 hover:border-ticket hover:shadow-lg active:scale-95">
-              <span className="grid size-11 place-items-center rounded-xl bg-ticket-claro text-ticket-osc transition group-hover:bg-ticket group-hover:text-white"><Icono nombre={p.icono} /></span>
+              <Articulo nombre={p.nombre} className="size-14 transition group-hover:-rotate-6 group-hover:scale-110" />
               <span className="text-sm font-bold leading-tight">{p.nombre}</span>
               <span className="font-mono text-sm text-menta-osc">{bs(p.precio)}</span>
             </button>
@@ -60,7 +61,7 @@ export default function SimuladorCaja() {
           ) : (
             <ul className="space-y-2">
               {carrito.map((l) => (
-                <li key={l.id} className="flex items-center justify-between gap-2">
+                <li key={l.id} className="animate-entrar flex items-center justify-between gap-2">
                   <span className="flex items-center gap-2">
                     <button type="button" onClick={() => quitar(l.id)} aria-label={`Quitar ${l.nombre}`} className="grid size-6 place-items-center rounded-full bg-tinta/10 hover:bg-ticket hover:text-white"><Icono nombre="Minus" className="size-3" /></button>
                     {l.cantidad} × {l.nombre}
