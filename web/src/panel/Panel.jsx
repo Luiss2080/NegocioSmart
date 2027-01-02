@@ -22,6 +22,8 @@ const Caja = lazy(() => import('./paginas/Caja.jsx'));
 const Arqueo = lazy(() => import('./paginas/Arqueo.jsx'));
 const Reportes = lazy(() => import('./paginas/Reportes.jsx'));
 const Ajustes = lazy(() => import('./paginas/Ajustes.jsx'));
+const Fiado = lazy(() => import('./paginas/Fiado.jsx'));
+const Reposicion = lazy(() => import('./paginas/Reposicion.jsx'));
 
 const LISTAS = [productos, categorias, compras, clientes, proveedores, usuarios, ventas, cierres, actividad];
 
@@ -59,6 +61,8 @@ export default function Panel() {
                 <Route index element={<Protegida modulo="dashboard"><Dashboard /></Protegida>} />
                 <Route path="caja" element={<Protegida modulo="caja"><Caja onCambio={refrescar} /></Protegida>} />
                 <Route path="arqueo" element={<Protegida modulo="cierres"><Arqueo onCambio={refrescar} /></Protegida>} />
+                <Route path="fiado" element={<Protegida modulo="clientes"><Fiado onCambio={refrescar} /></Protegida>} />
+                <Route path="reposicion" element={<Protegida modulo="compras"><Reposicion /></Protegida>} />
                 <Route path="reportes" element={<Protegida modulo="reportes"><Reportes /></Protegida>} />
                 <Route path="ajustes" element={<Protegida modulo="ajustes"><Ajustes /></Protegida>} />
                 {LISTAS.map((c) => (
