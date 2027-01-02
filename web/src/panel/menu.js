@@ -13,9 +13,11 @@ export const CATEGORIAS = [
     { ruta: 'productos', titulo: 'Productos', icono: 'Package', permiso: 'productos', contador: 'productos' },
     { ruta: 'categorias', titulo: 'Categorías', icono: 'Layers', permiso: 'categorias', contador: 'categorias' },
     { ruta: 'compras', titulo: 'Compras', icono: 'ClipboardList', permiso: 'compras', contador: 'compras' },
+    { ruta: 'reposicion', titulo: 'Pedido sugerido', icono: 'PackagePlus', permiso: 'compras' },
   ] },
   { id: 'personas', titulo: 'Personas', subtitulo: 'Clientes y proveedores', icono: 'Users', tono: 'tinta', modulos: [
     { ruta: 'clientes', titulo: 'Clientes', icono: 'Users', permiso: 'clientes', contador: 'clientes' },
+    { ruta: 'fiado', titulo: 'Libreta de fiado', icono: 'Wallet', permiso: 'clientes' },
     { ruta: 'proveedores', titulo: 'Proveedores', icono: 'Truck', permiso: 'proveedores', contador: 'proveedores' },
   ] },
   { id: 'analisis', titulo: 'Análisis', subtitulo: 'Ganancia y tendencias', icono: 'ChartPie', tono: 'menta', modulos: [
