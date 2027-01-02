@@ -4,7 +4,7 @@ import os
 
 from flask import Flask, jsonify, send_from_directory
 
-from api import auth, rutas_admin, rutas_catalogo, rutas_compras, rutas_publico, rutas_reportes, rutas_ventas
+from api import auth, rutas_admin, rutas_catalogo, rutas_compras, rutas_ideas, rutas_publico, rutas_reportes, rutas_ventas
 from api.nucleo import abrir_db, cerrar_db, registrar_errores
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -18,7 +18,7 @@ def create_app(ruta_db=None, entorno=None):
     app.teardown_appcontext(cerrar_db)
     registrar_errores(app)
     for modulo in (auth, rutas_catalogo, rutas_ventas, rutas_compras, rutas_reportes, rutas_admin,
-                   rutas_publico):
+                   rutas_publico, rutas_ideas):
         app.register_blueprint(modulo.bp, url_prefix="/api")
 
     @app.get("/api/salud")
