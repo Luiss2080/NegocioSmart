@@ -21,6 +21,7 @@ export default function Sidebar({ contadores, abierto, onCerrar }) {
       <aside className={`fixed inset-y-0 left-0 z-50 flex flex-col gap-3 [&>*]:shrink-0 overflow-y-auto bg-papel-2 p-3 shadow-2xl transition-transform lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 lg:shadow-none ${plegado ? 'w-[4.75rem]' : 'w-72'} ${abierto ? 'translate-x-0' : '-translate-x-full'}`} aria-label="Menú principal">
         <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-tinta to-tinta-3 p-3 text-white">
           <div className="fondo-puntos absolute inset-0 text-white/10" />
+          <span aria-hidden="true" className="animate-brillo absolute inset-y-0 left-0 w-10 bg-white/10" />
           <div className="relative flex items-center justify-between gap-2">
             {plegado ? <Icono nombre="ReceiptText" className="mx-auto size-6 text-ticket" /> : <Marca claro />}
             <button type="button" onClick={() => setPlegado(!plegado)} aria-label={plegado ? 'Ampliar menú' : 'Plegar menú'} className="hidden size-8 place-items-center rounded-lg bg-white/15 hover:bg-white/25 lg:grid"><Icono nombre={plegado ? 'ChevronRight' : 'ChevronLeft'} className="size-4" /></button>
@@ -38,14 +39,16 @@ export default function Sidebar({ contadores, abierto, onCerrar }) {
                     <Icono nombre="ChevronDown" className={`size-4 text-tinta/50 transition ${cerrada ? '-rotate-90' : ''}`} /></>}
                 </button>
                 {!cerrada && (
-                  <ul className={`mt-1 space-y-0.5 ${plegado ? '' : 'ml-5 border-l-2 border-dotted border-tinta/20 pl-2'}`}>
+                  <ul className={`animate-entrar mt-1 space-y-0.5 ${plegado ? '' : 'ml-5 border-l-2 border-dotted border-tinta/20 pl-2'}`}>
                     {c.modulos.map((m) => (
                       <li key={m.ruta}>
                         <NavLink to={`/panel/${m.ruta}`} end onClick={onCerrar} title={m.titulo}
-                          className={({ isActive }) => `flex items-center gap-2.5 rounded-lg border-l-4 px-2 py-1.5 text-sm font-semibold transition ${isActive ? `${t.borde} bg-papel text-tinta` : 'border-transparent text-tinta/70 hover:bg-papel'} ${plegado ? 'justify-center' : ''}`}>
-                          <span className={`grid size-7 shrink-0 place-items-center rounded-lg ${t.suave}`}><Icono nombre={m.icono} className="size-4" /></span>
+                          className={({ isActive }) => `group flex items-center gap-2.5 rounded-lg border-l-4 px-2 py-1.5 text-sm font-semibold transition ${isActive ? `${t.borde} bg-papel text-tinta` : 'border-transparent text-tinta/70 hover:bg-papel'} ${plegado ? 'justify-center' : ''}`}>
+                          {({ isActive }) => (<>
+                          <span className={`grid size-7 shrink-0 place-items-center rounded-lg transition group-hover:-rotate-6 group-hover:scale-110 ${isActive ? t.solido : t.suave}`}><Icono nombre={m.icono} className="size-4" /></span>
                           {!plegado && <><span className="flex-1 truncate">{m.titulo}</span>
                             {m.contador && contadores?.[m.contador] != null && <span className="rounded-full bg-tinta/10 px-2 py-0.5 text-[11px] font-bold">{contadores[m.contador]}</span>}</>}
+                          </>)}
                         </NavLink>
                       </li>
                     ))}
