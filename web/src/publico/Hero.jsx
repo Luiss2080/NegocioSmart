@@ -50,7 +50,7 @@ export default function Hero() {
         <div className="relative mx-auto flex w-full max-w-sm justify-center">
           <span aria-hidden="true" className="animate-brillo absolute inset-y-0 left-0 w-16 bg-white/10" />
           <TicketVivo className="animate-flotar" />
-          <span className="animate-latido absolute left-0 -top-3 flex sm:-left-4 items-center gap-2 rounded-xl bg-menta px-3 py-2 text-sm font-bold shadow-lg"><Icono nombre="CircleCheck" className="size-4" />Stock al día</span>
+          <span className="animate-latido absolute left-0 -top-10 flex sm:-left-4 items-center gap-2 rounded-xl bg-menta px-3 py-2 text-sm font-bold shadow-lg"><Icono nombre="CircleCheck" className="size-4" />Stock al día</span>
           <span className="animate-latido absolute -bottom-4 right-0 flex sm:-right-2 items-center gap-2 rounded-xl bg-etiqueta px-3 py-2 text-sm font-bold text-tinta shadow-lg [animation-delay:1s]"><Icono nombre="QrCode" className="size-4" />Cobro QR</span>
         </div>
       </div>
