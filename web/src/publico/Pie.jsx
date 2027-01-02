@@ -8,7 +8,7 @@ import { MODULOS, wa } from './datos.js';
 
 const EMPRESA = [
   { icono: 'BadgeCheck', texto: 'Cómo empezar', a: '/#como' }, { icono: 'CircleDollarSign', texto: 'Planes', a: '/#planes' },
-  { icono: 'CircleHelp', texto: 'Preguntas', a: '/#preguntas' }, { icono: 'Users', texto: 'Clientes', a: '/#clientes' },
+  { icono: 'CircleHelp', texto: 'Preguntas', a: '/#preguntas' }, { icono: 'Users', texto: 'Casos de uso', a: '/#casos' },
   { icono: 'LayoutDashboard', texto: 'Panel de ejemplo', a: '/ingresar' }, { icono: 'MessageCircle', texto: 'Contacto', a: '/#contacto' },
 ];
 const LEGALES = [['Privacidad', '/privacidad'], ['Términos', '/terminos'], ['Cookies', '/cookies']];
@@ -47,7 +47,7 @@ export default function Pie() {
       </div>
       <div className="border-t border-white/10 px-4 py-5 sm:px-6">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 text-xs text-white/60 sm:flex-row">
-          <p className="text-center sm:text-left">© 2026 NegocioSmart. Datos, precios y perfiles de ejemplo · Facturación y pagos simulados.</p>
+          <p className="text-center sm:text-left">© {new Date().getFullYear()} NegocioSmart. Datos, precios y perfiles de ejemplo · Facturación y pagos simulados.</p>
           <nav aria-label="Legal" className="flex items-center gap-4">
             {LEGALES.map(([t, a]) => <Link key={a} to={a} className="hover:text-etiqueta">{t}</Link>)}
             <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} aria-label="Volver arriba" className="grid size-10 place-items-center rounded-full bg-ticket text-white transition hover:-translate-y-1 hover:bg-ticket-osc"><Icono nombre="ArrowUp" className="size-5" /></button>
