@@ -28,7 +28,7 @@ export default function Flotantes() {
       {abierta === 'wa' && <VentanaWhatsApp mensaje={borrador} setMensaje={setBorrador} onCerrar={() => setAbierta(null)} />}
       {abierta !== 'chat' && (
         <>
-          {saludo && <button type="button" onClick={abrirChat} className="animate-entrar fixed bottom-[5.6rem] left-3 z-50 max-w-52 rounded-2xl rounded-bl-sm bg-white px-4 py-2.5 text-left text-sm font-bold text-tinta shadow-xl ring-1 ring-tinta/10 sm:left-5">¡Hola! Soy Tico. ¿Cuadramos tu caja?</button>}
+          {saludo && <button type="button" onClick={abrirChat} className="animate-entrar fixed bottom-[5.6rem] left-3 z-50 hidden max-w-52 sm:block rounded-2xl rounded-bl-sm bg-white px-4 py-2.5 text-left text-sm font-bold text-tinta shadow-xl ring-1 ring-tinta/10 sm:left-5">¡Hola! Soy Tico. ¿Cuadramos tu caja?</button>}
           <button type="button" onClick={abrirChat} aria-label="Abrir el chat con Tico" aria-expanded={false} className={`${boton} animate-latido left-3 bg-papel ring-4 ring-ticket hover:ring-etiqueta sm:left-5`}>
             <Tico className="size-12" sigue />
             {visto ? <i className="absolute bottom-0.5 right-0.5 size-4 rounded-full bg-menta ring-2 ring-papel" />
