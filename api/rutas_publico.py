@@ -19,6 +19,10 @@ RESPUESTAS = [
     (r"inventario|stock", "Cada venta descuenta stock y te avisa cuando un producto llega al mínimo."),
     (r"caja|arqueo|cierre", "El cierre de caja cuenta tus billetes de Bs 200 a monedas de 50 centavos "
      "y te dice si sobra o falta."),
+    (r"fiado|fiar|deb|libreta", "La libreta de fiado anota cargos y abonos de cada vecino y arma el "
+     "recordatorio por WhatsApp."),
+    (r"pedido|pedir|reponer|proveedor", "El pedido sugerido calcula qué reponer según tus ventas y lo separa "
+     "por proveedor."),
     (r"demo|probar|prueba", "Puedes pedir una demo gratis desde el formulario de la web."),
 ]
 
