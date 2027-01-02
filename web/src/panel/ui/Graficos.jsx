@@ -8,7 +8,7 @@ export function Barras({ datos, etiquetaDe, valorDe, alto = 180 }) {
       {datos.map((d, i) => (
         <div key={i} className="group flex h-full flex-1 flex-col items-center justify-end gap-1" title={`${etiquetaDe(d)}: ${bs(valorDe(d))}`}>
           <span className="hidden text-[10px] font-bold group-hover:block">{bs(valorDe(d))}</span>
-          <div className="w-full rounded-t-lg bg-gradient-to-t from-ticket to-etiqueta transition-all group-hover:brightness-110" style={{ height: `${Math.max((valorDe(d) / max) * 100, 3)}%` }} />
+          <div className="animate-subir w-full origin-bottom rounded-t-lg bg-gradient-to-t from-ticket to-etiqueta transition-all group-hover:brightness-110" style={{ height: `${Math.max((valorDe(d) / max) * 100, 3)}%`, animationDelay: `${i * 40}ms` }} />
           <span className="text-[10px] font-semibold text-tinta/55">{etiquetaDe(d)}</span>
         </div>
       ))}
@@ -24,7 +24,7 @@ export function BarrasH({ datos, nombreDe, valorDe, formato = String, tono = 'bg
       {datos.map((d, i) => (
         <li key={i}>
           <p className="mb-1 flex justify-between gap-2 text-sm"><span className="truncate font-semibold">{nombreDe(d)}</span><b className="whitespace-nowrap">{formato(valorDe(d))}</b></p>
-          <div className="h-2.5 overflow-hidden rounded-full bg-tinta/10"><div className={`h-full rounded-full ${tono}`} style={{ width: `${(valorDe(d) / max) * 100}%` }} /></div>
+          <div className="h-2.5 overflow-hidden rounded-full bg-tinta/10"><div className={`animate-trazo h-full origin-left rounded-full ${tono}`} style={{ width: `${(valorDe(d) / max) * 100}%` }} /></div>
         </li>
       ))}
     </ul>
@@ -55,8 +55,8 @@ export function Dona({ datos, nombreDe, valorDe }) {
 
 export function Tarjeta({ titulo, children, className = '' }) {
   return (
-    <section className={`min-w-0 rounded-3xl bg-white p-5 shadow-md ring-1 ring-tinta/10 ${className}`}>
-      <h2 className="mb-4 text-center font-display text-lg font-extrabold">{titulo}</h2>
+    <section className={`animate-entrar min-w-0 rounded-3xl bg-white p-5 shadow-md ring-1 ring-tinta/10 ${className}`}>
+      <h2 className="mb-4 flex flex-col items-center gap-1.5 text-center font-display text-lg font-extrabold">{titulo}<span aria-hidden="true" className="h-1 w-12 rounded-full bg-gradient-to-r from-ticket via-etiqueta to-menta" /></h2>
       {children}
     </section>
   );
