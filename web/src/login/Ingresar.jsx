@@ -6,6 +6,8 @@ import { api } from '../lib/api.js';
 import { useSesion } from '../lib/sesion.jsx';
 import { Marca } from '../publico/Cabecera.jsx';
 import { TiendaBarrio } from '../publico/Ilustraciones.jsx';
+import Tico from '../publico/Tico.jsx';
+import Escaparate from './Escaparate.jsx';
 
 const ICONOS_ROL = { admin: 'ShieldCheck', vendedor: 'ShoppingCart', almacen: 'Boxes' };
 
@@ -28,15 +30,17 @@ export default function Ingresar() {
   const campo = 'w-full rounded-xl border-2 border-tinta/10 bg-papel py-3 pl-11 pr-4 text-center font-semibold focus:border-ticket focus:outline-none';
 
   return (
-    <main className="relative isolate grid min-h-screen place-items-center overflow-hidden bg-gradient-to-br from-tinta via-tinta-2 to-tinta-3 px-4 py-10">
+    <main className="relative isolate grid min-h-screen overflow-hidden bg-gradient-to-br from-tinta via-tinta-2 to-tinta-3 lg:grid-cols-[1.1fr_1fr]">
       <div className="fondo-cuadricula absolute inset-0 -z-10 text-white/[0.05]" />
       <div className="absolute -left-20 top-0 -z-10 size-96 rounded-full bg-ticket/30 blur-3xl" />
       <div className="absolute -right-20 bottom-0 -z-10 size-96 rounded-full bg-menta/30 blur-3xl" />
-      <TiendaBarrio className="absolute bottom-0 left-1/2 -z-10 w-[60rem] max-w-none -translate-x-1/2 opacity-10" />
+      <TiendaBarrio className="absolute -bottom-4 left-0 -z-10 w-[52rem] max-w-none opacity-10" />
+      <Escaparate />
+      <div className="grid place-items-center bg-papel px-4 py-10 lg:rounded-l-[3rem]">
       <div className="animate-entrar w-full max-w-md">
-        <div className="mb-6 flex justify-center"><Link to="/" aria-label="Volver a la web"><Marca claro /></Link></div>
-        <section className="rounded-3xl bg-white p-6 text-center shadow-2xl sm:p-8">
-          <span className="mx-auto mb-3 grid size-14 place-items-center rounded-2xl bg-ticket text-white"><Icono nombre="Lock" className="size-7" /></span>
+        <div className="mb-8 flex justify-center lg:hidden"><Link to="/" aria-label="Volver a la web"><Marca /></Link></div>
+        <section className="relative rounded-3xl bg-white p-6 pt-12 text-center shadow-2xl sm:p-8 sm:pt-12">
+          <span className="animate-mecer absolute -top-10 left-1/2 -ml-10 grid size-20 place-items-center rounded-full bg-papel ring-4 ring-ticket"><Tico className="size-14" /></span>
           <h1 className="font-display text-2xl font-extrabold">Entra a tu <span className="text-ticket">tienda</span></h1>
           <p className="mt-1 text-sm text-tinta/60">Usa tu usuario o entra rápido con tu rol</p>
 
@@ -76,7 +80,8 @@ export default function Ingresar() {
           </form>
           <Link to="/" className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-tinta/60 hover:text-ticket-osc"><Icono nombre="ChevronLeft" className="size-4" />Volver a la web</Link>
         </section>
-        <div className="mt-6 text-center"><Redes tema="claro" /><p className="mt-2 text-xs text-white/50">Perfiles de ejemplo · Datos ficticios</p></div>
+        <div className="mt-6 text-center"><Redes tema="oscuro" /><p className="mt-2 text-xs text-tinta/50">Perfiles de ejemplo · Datos ficticios</p></div>
+      </div>
       </div>
     </main>
   );
