@@ -20,7 +20,7 @@ export default function CabeceraModulo({ grupo, icono, antetitulo, titulo, resal
       <div className="px-4 pb-5 pt-2 sm:px-8">
         <nav aria-label="Miga de pan" className="flex flex-wrap items-center justify-center gap-1.5 text-xs text-white/70 lg:justify-start">
           <Link to="/panel" className="flex items-center gap-1 hover:text-white"><Icono nombre="Home" className="size-3.5" />Panel</Link>
-          <Icono nombre="ChevronRight" className="size-3" /><span>{grupo}</span><Icono nombre="ChevronRight" className="size-3" /><b className="text-etiqueta">{titulo}</b>
+          <Icono nombre="ChevronRight" className="size-3" /><span>{grupo}</span><Icono nombre="ChevronRight" className="size-3" /><b className="text-etiqueta">{titulo} {resalte}</b>
         </nav>
         <div className="mt-2 grid items-center gap-3 lg:grid-cols-[13rem_1fr_13rem]">
           <Escena tipo={ESCENAS[icono]} className="mx-auto hidden h-28 w-44 sm:block" />
