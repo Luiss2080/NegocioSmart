@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import Icono from '../componentes/Icono.jsx';
 import Redes from '../componentes/Redes.jsx';
@@ -15,10 +16,11 @@ export default function CabeceraMovil({ abierto, onCerrar }) {
     return () => window.removeEventListener('keydown', tecla);
   }, [abierto, onCerrar]);
   if (!abierto) return null;
-  return (
-    <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Menú">
+  return createPortal(
+    <div className="fixed inset-0 z-[70] lg:hidden" role="dialog" aria-modal="true" aria-label="Menú">
       <button type="button" aria-label="Cerrar menú" onClick={onCerrar} className="absolute inset-0 bg-tinta/70 backdrop-blur-sm" />
       <div className="animate-entrar absolute inset-y-0 right-0 flex w-[min(22rem,92vw)] flex-col overflow-y-auto bg-papel shadow-2xl">
+        <div className="toldo shrink-0" aria-hidden="true" />
         <div className="flex items-center justify-between border-b border-tinta/10 p-4">
           <b className="font-display text-lg">Menú</b>
           <button type="button" onClick={onCerrar} aria-label="Cerrar" className="grid size-10 place-items-center rounded-xl bg-tinta text-white"><Icono nombre="X" /></button>
@@ -49,6 +51,7 @@ export default function CabeceraMovil({ abierto, onCerrar }) {
           <Redes tema="oscuro" />
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
