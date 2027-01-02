@@ -45,10 +45,34 @@ cd web && npm install && npm run build  # o: npm run dev (puerto 50426, con prox
 Pruebas: `pytest` (núcleo y API) y `cd web && npm run lint && npm test`.
 La app de escritorio sigue funcionando; para que ambas usen la misma base, apunta `NEGOCIOSMART_DB` a `data/erp.db`.
 
-## 🎬 Vista rápida
+## 🖼️ Capturas del panel web y la página de venta
 
-No hay capturas: la interfaz es de escritorio (CustomTkinter) y no se pudo renderizar sin una sesión
-gráfica interactiva. Flujo principal, tal como lo implementa `main.py`:
+Datos ficticios de una tienda de Santa Cruz.
+
+| Portada | Ideas de barrio |
+|---|---|
+| ![Portada](docs/capturas/web.jpg) | ![Fiado y pedido sugerido](docs/capturas/web-ideas.jpg) |
+
+| Ingreso | Tablero |
+|---|---|
+| ![Ingreso](docs/capturas/ingreso.jpg) | ![Tablero](docs/capturas/tablero.jpg) |
+
+| Caja | Libreta de fiado |
+|---|---|
+| ![Caja](docs/capturas/caja.jpg) | ![Libreta de fiado](docs/capturas/fiado.jpg) |
+
+| Pedido sugerido | Productos |
+|---|---|
+| ![Pedido sugerido](docs/capturas/pedido.jpg) | ![Productos](docs/capturas/productos.jpg) |
+
+<div align="center"><img src="docs/capturas/celular.jpg" width="260" alt="Portada en celular" /></div>
+
+- **Libreta de fiado:** cargos y abonos por vecino, antigüedad de la deuda y recordatorio por WhatsApp.
+- **Pedido sugerido:** qué reponer según la venta de los últimos 30 días, agrupado por proveedor.
+
+## 🎬 Flujo de la app de escritorio
+
+La app de escritorio (CustomTkinter) no tiene capturas. Su flujo principal, tal como lo implementa `main.py`:
 
 ```text
 python main.py
