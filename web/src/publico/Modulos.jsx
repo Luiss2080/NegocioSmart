@@ -5,10 +5,10 @@ import { MODULOS, PASOS } from './datos.js';
 
 export function Modulos() {
   return (
-    <Seccion id="modulos" claro etiqueta="Panel completo" titulo="Ocho módulos," resalte="una sola pantalla" texto="Entra con tu rol y ve solo lo que te toca."
+    <Seccion id="modulos" claro etiqueta="Panel completo" titulo="Diez módulos," resalte="una sola pantalla" texto="Entra con tu rol y ve solo lo que te toca."
       fondo="bg-gradient-to-br from-tinta to-tinta-3 text-white">
       <div className="fondo-rayas absolute inset-0 -z-10 text-white/[0.04]" />
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-4 lg:grid-cols-5">
         {MODULOS.map((m, i) => (
           <Aparecer key={m.titulo} retraso={i * 50}>
             <article className="h-full rounded-2xl bg-white/[0.08] p-5 text-center ring-1 ring-white/15 transition hover:-translate-y-1 hover:bg-white/15">
