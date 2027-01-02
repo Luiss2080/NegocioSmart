@@ -21,7 +21,7 @@ export default {
     { titulo: 'Margen promedio', valor: `${r.margen}%`, icono: 'TrendingUp', detalle: 'sobre el precio', tono: 'tinta', pct: Math.round(r.margen) },
   ],
   columnas: [
-    { clave: 'nombre', titulo: 'Producto', icono: 'Package', render: (f) => <CeldaIdentidad icono="Package" titulo={f.nombre} subtitulo={f.codigo} /> },
+    { clave: 'nombre', titulo: 'Producto', icono: 'Package', render: (f) => <CeldaIdentidad articulo titulo={f.nombre} subtitulo={f.codigo} /> },
     { clave: 'categoria', titulo: 'Categoría', icono: 'Layers' },
     { clave: 'precio_venta', titulo: 'Precio', icono: 'Tag', render: (f) => <b className="whitespace-nowrap">{bs(f.precio_venta)}</b>, csv: (f) => f.precio_venta },
     { clave: 'stock_actual', titulo: 'Stock', icono: 'Boxes', render: (f) => <span className="inline-flex flex-col items-center gap-1"><b>{f.stock_actual} {f.unidad_medida}</b><Pildora tono={NIVEL[f.nivel][0]} icono={NIVEL[f.nivel][1]}>{NIVEL[f.nivel][2]}</Pildora></span>, csv: (f) => f.stock_actual },
