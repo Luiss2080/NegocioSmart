@@ -14,7 +14,7 @@ function Escribiendo() {
 
 /** Ventana del chat: dos columnas en escritorio (preguntas | respuesta) y pantalla completa en celular. */
 export default function VentanaChat({ onCerrar }) {
-  const { mensajes, escribiendo, actual, preguntar, siguiente, escribir } = useChat();
+  const { mensajes, escribiendo, actual, preguntar, siguiente, escribir, reiniciar } = useChat();
   const [texto, setTexto] = useState('');
   const fin = useRef(null);
   useEffect(() => { fin.current?.scrollIntoView({ block: 'end' }); }, [mensajes, escribiendo]);
@@ -36,6 +36,7 @@ export default function VentanaChat({ onCerrar }) {
         <Avatar />
         <div className="min-w-0 flex-1"><p className="font-display font-extrabold leading-tight">Tico · NegocioSmart</p><p className="flex items-center gap-1.5 text-xs text-menta"><i className="size-2 rounded-full bg-menta" />en línea · asistente de ejemplo</p></div>
         <a href={wa('Hola, vi la web de NegocioSmart')} target="_blank" rel="noreferrer" aria-label="Seguir por WhatsApp" className="grid size-10 place-items-center rounded-full bg-[#25D366] text-white"><IconoRed red={REDES[1]} className="size-5" /></a>
+        <button type="button" onClick={reiniciar} aria-label="Reiniciar la conversación" title="Reiniciar" className="grid size-10 place-items-center rounded-full bg-white/10 hover:bg-white hover:text-tinta"><Icono nombre="RefreshCw" className="size-4" /></button>
         <button type="button" onClick={onCerrar} aria-label="Cerrar chat" className="grid size-10 place-items-center rounded-full bg-white/10 hover:bg-white hover:text-tinta focus-visible:outline-2 focus-visible:outline-etiqueta"><Icono nombre="X" /></button>
       </header>
       <div className="grid min-h-0 flex-1 grid-cols-1 sm:grid-cols-[19rem_1fr]">
