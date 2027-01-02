@@ -76,6 +76,19 @@ _TABLAS = [
         fecha TIMESTAMP DEFAULT CURRENT_TIMESTAMP
     )
     """,
+    """
+    CREATE TABLE IF NOT EXISTS fiados (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        cliente_id INTEGER NOT NULL,
+        tipo VARCHAR(10) NOT NULL CHECK (tipo IN ('cargo', 'abono')),
+        monto DECIMAL(10,2) NOT NULL CHECK (monto > 0),
+        detalle TEXT,
+        usuario_id INTEGER,
+        fecha TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        FOREIGN KEY (cliente_id) REFERENCES clientes (id)
+    )
+    """,
+    "CREATE INDEX IF NOT EXISTS idx_fiados_cliente ON fiados (cliente_id)",
     "CREATE INDEX IF NOT EXISTS idx_compras_fecha ON compras (fecha_compra)",
     "CREATE INDEX IF NOT EXISTS idx_detalle_compras ON detalle_compras (compra_id)",
     "CREATE INDEX IF NOT EXISTS idx_actividad_fecha ON actividad (fecha)",
