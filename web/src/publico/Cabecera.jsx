@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Icono from '../componentes/Icono.jsx';
 import Redes from '../componentes/Redes.jsx';
+import Buscador from './Buscador.jsx';
 import CabeceraMovil from './CabeceraMovil.jsx';
 import MenuPanel from './MenuPanel.jsx';
 import { CONTACTO } from './datos.js';
@@ -73,6 +74,7 @@ export default function Cabecera() {
             {ENLACES.map((e) => <li key={e.texto}><Link to={e.a} className="rounded-xl px-3 py-2 text-sm font-semibold text-tinta/80 transition hover:bg-tinta/5 focus-visible:outline-2 focus-visible:outline-ticket">{e.texto}</Link></li>)}
           </ul>
           <div className="flex items-center gap-2">
+            <Buscador />
             <Link to="/ingresar" aria-label="Entrar al panel" title="Entrar al panel" className="grid size-10 place-items-center rounded-full border-2 border-tinta/15 bg-white transition hover:border-ticket hover:text-ticket focus-visible:outline-2 focus-visible:outline-ticket"><Icono nombre="User" className="size-5" /></Link>
             <Link to="/#demo" className="hidden items-center gap-2 rounded-full bg-ticket px-5 py-2.5 text-sm font-extrabold uppercase tracking-wide text-white shadow-lg shadow-ticket/30 transition hover:-translate-y-0.5 hover:bg-ticket-osc sm:flex focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ticket">
               <Icono nombre="Sparkles" className="size-4" />Demo gratis<Icono nombre="ArrowRight" className="size-4" />
